@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "arch": "resnext50_32x4d",
+  "batch_size": 64,
+  "lr": 0.05,
+  "num_workers": 2,
+  "cudnn_benchmark": true,
+  "loader_only": {
+    "n_batches": 50,
+    "first_batch_s": 0.5009324369984824,
+    "mean_s_per_batch": 0.08189899682224172,
+    "images_per_s": 781.4503532797754
+  },
+  "losses": [
+    2.704423427581787,
+    8.971942901611328,
+    23.82254409790039,
+    21.837074279785156,
+    16.636363983154297,
+    11.055567741394043,
+    9.74634838104248,
+    32.49114990234375,
+    16.732969284057617,
+    10.213861465454102,
+    30.923404693603516,
+    10.728601455688477,
+    8.80734920501709,
+    11.670461654663086,
+    20.387065887451172,
+    3.490737199783325,
+    7.94778299331665,
+    12.527408599853516,
+    8.66629409790039,
+    6.715137481689453,
+    4.781559944152832,
+    2.732714891433716,
+    6.303167819976807,
+    4.30880069732666,
+    12.580689430236816,
+    2.6753501892089844,
+    5.351189613342285,
+    6.4939188957214355,
+    6.774666786193848,
+    8.520517349243164,
+    4.613358020782471,
+    2.838933229446411,
+    2.9806485176086426,
+    3.768932342529297,
+    3.1235146522521973,
+    2.7956905364990234,
+    2.4652342796325684,
+    2.7234253883361816,
+    2.4659371376037598,
+    3.328436851501465,
+    4.427813529968262,
+    2.9657750129699707,
+    5.760186195373535,
+    3.5480551719665527,
+    2.9579553604125977,
+    2.586630344390869,
+    3.8080430030822754,
+    2.7164721488952637,
+    2.7087597846984863,
+    3.046245574951172
+  ],
+  "loss_first10_mean": 15.421224546432494,
+  "loss_last10_mean": 3.4525936126708983,
+  "s_per_batch_compute": 0.275150981577988,
+  "s_per_batch_wall": 0.277067821311074,
+  "s_per_batch_compute_ratio_to_report": 0.8337908532666303,
+  "peak_mem_allocated_gb": 7.60138496,
+  "peak_mem_reserved_gb": 7.642021888,
+  "peak_mem_ratio_to_report": 2.000364463157895,
+  "checkpoint": {
+    "path": "/content/drive/MyDrive/imagenette_rx/runs/_sanity/ckpt_sanity.pt",
+    "size_bytes": 184449693,
+    "size_mb": 184.449693,
+    "tensor_bytes_estimate": 184276472,
+    "report_mb": 184.0,
+    "overhead_bytes": 173221,
+    "save_s": 0.6784277269998711,
+    "load_s": 0.4488826100005099,
+    "kept": false
+  },
+  "checks": [
+    {
+      "name": "jumlah langkah",
+      "expected": 50,
+      "actual": 50,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "tidak ada NaN atau Inf",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "rata-rata loss 10 terakhir < 10 pertama",
+      "expected": "< 15.4212",
+      "actual": 3.4526,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "detik per batch komputasi (tanpa 5 langkah pertama)",
+      "expected": "Laporan 0.33",
+      "actual": 0.2752,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "detik per batch termasuk tunggu data",
+      "expected": "Laporan 0.33",
+      "actual": 0.2771,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "memori puncak teralokasi (GB)",
+      "expected": "Laporan 3.8",
+      "actual": 7.601,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "checkpoint tersimpan tanpa berkas .tmp tersisa",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "buffer momentum termuat untuk semua parameter",
+      "expected": 161,
+      "actual": 161,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "bobot termuat identik",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "ukuran checkpoint (byte)",
+      "expected": "perkiraan tensor 184276472",
+      "actual": 184449693,
+      "ok": true,
+      "blocking": false
+    }
+  ],
+  "commit": "c1b6b405c5a3277c3992bb5b625598072d33bcae"
+}

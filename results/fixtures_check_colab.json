@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "dir": "/content/drive/MyDrive/imagenette_rx/fixtures",
+  "manifest": "/content/repo/bench/fixtures/MANIFEST.json",
+  "manifest_created_utc": "2026-11-24T11:11:36+00:00",
+  "checks": [
+    {
+      "name": "complexity_ref.json",
+      "expected": "df3e5c73e8cbadf6aac98f6cf65a14ca0b1da9406e45a076a83ee178361461b6",
+      "actual": "df3e5c73e8cbadf6aac98f6cf65a14ca0b1da9406e45a076a83ee178361461b6",
+      "ok": true
+    },
+    {
+      "name": "eval_tensors.pt",
+      "expected": "31e6f4575442558913441c4dfe342d0f1531c81003934e9ed477dae97985ff11",
+      "actual": "31e6f4575442558913441c4dfe342d0f1531c81003934e9ed477dae97985ff11",
+      "ok": true
+    },
+    {
+      "name": "fixed_batch.pt",
+      "expected": "1659ed3098cdb8900b82c8a95af94c63ada75b703716a8a4d96bae358259f1ad",
+      "actual": "1659ed3098cdb8900b82c8a95af94c63ada75b703716a8a4d96bae358259f1ad",
+      "ok": true
+    },
+    {
+      "name": "fixed_input.pt",
+      "expected": "a3e04342570f681f00565b35be18636c263e97bd81bcc29223302f413202cb45",
+      "actual": "a3e04342570f681f00565b35be18636c263e97bd81bcc29223302f413202cb45",
+      "ok": true
+    },
+    {
+      "name": "init_state_seed0.pt",
+      "expected": "56cc06ff1edbb430fe698479636cf23afd6ebb9018795ce7c62b684617d6c5eb",
+      "actual": "56cc06ff1edbb430fe698479636cf23afd6ebb9018795ce7c62b684617d6c5eb",
+      "ok": true
+    },
+    {
+      "name": "logits_ref.pt",
+      "expected": "f279e110821a84f5e838691d7c12fc99a5591c9e78bc7826c50028cacc958d13",
+      "actual": "f279e110821a84f5e838691d7c12fc99a5591c9e78bc7826c50028cacc958d13",
+      "ok": true
+    },
+    {
+      "name": "lr_schedule_ref.json",
+      "expected": "b7461e3fa67be13702b8eda9cd2d6c304f711f1e1ee8cf4020271bb40c93b792",
+      "actual": "b7461e3fa67be13702b8eda9cd2d6c304f711f1e1ee8cf4020271bb40c93b792",
+      "ok": true
+    },
+    {
+      "name": "sgd_step_ref.pt",
+      "expected": "f7311c26389eaa5aadbda6d0b51354db30e4e1d0be6a748247660b285fb6d848",
+      "actual": "f7311c26389eaa5aadbda6d0b51354db30e4e1d0be6a748247660b285fb6d848",
+      "ok": true
+    },
+    {
+      "name": "split_seed0.json",
+      "expected": "1bbab92055bf712312a62deba778dc8d4f7a8a4d0a0ebdee0ced0a9e46636602",
+      "actual": "1bbab92055bf712312a62deba778dc8d4f7a8a4d0a0ebdee0ced0a9e46636602",
+      "ok": true
+    }
+  ],
+  "commit": "c1b6b405c5a3277c3992bb5b625598072d33bcae",
+  "gpu": "Tesla T4"
+}
