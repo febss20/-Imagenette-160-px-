@@ -1,6 +1,17 @@
-# Object file
-*.o
+# Berkas besar dan rahasia tidak masuk git (RENCANA_IMPLEMENTASI Subbab 1.3)
+*.pt
+*.pth
+*.tgz
+/data/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
 
-# Ada Library Information
-*.ali
+# Tambahan Tahap 0: hasil pip install -e dan cache pytest
+*.egg-info/
+.pytest_cache/
+/build/
+
+# Aturan dari pemilik repo sebelum Tahap 0: folder docs tidak dilacak
 docs

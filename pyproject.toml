@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxnet"
+version = "0.0.0"
+description = "Implementasi acuan ResNeXt-50 (32x4d) untuk Imagenette 160 px"
+requires-python = ">=3.10"
+# Dependensi sengaja tidak ditulis di sini. Versi dipatok di requirements.txt,
+# dan paket dipasang dengan "pip install -e . --no-deps" supaya torch bawaan Colab tidak dipasang ulang.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

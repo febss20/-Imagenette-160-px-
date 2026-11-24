@@ -1,0 +1,11 @@
+# BELUM DIPATOK. Nomor versi diisi dari results/env.json hasil notebooks/00_setup.ipynb di Colab (Tahap 0).
+# Torch dan torchvision memakai versi bawaan Colab supaya tidak dipasang ulang setiap sesi.
+# Di laptop, torch dipasang versi CPU dengan nomor versi yang sama.
+torch
+torchvision
+numpy
+scikit-learn
+pandas
+matplotlib
+pillow
+pytest
