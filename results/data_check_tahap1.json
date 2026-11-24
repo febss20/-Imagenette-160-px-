@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "num_workers": 4,
+  "torch": "2.14.1+cpu",
+  "split_file": "splits\\split_seed0.json",
+  "sha256_train_files": "cb9d21dc95e6260fe6e18f5244435e9503fcdfbdf155e35a79df4295264f4726",
+  "sha256_val_files": "a1f38719efe7899c08ed6285c59f970f8a6ae5af3acf19e475a922152a39a011",
+  "per_class": {
+    "n01440764": {
+      "total": 963,
+      "train": 867,
+      "val": 96
+    },
+    "n02102040": {
+      "total": 955,
+      "train": 859,
+      "val": 96
+    },
+    "n02979186": {
+      "total": 993,
+      "train": 894,
+      "val": 99
+    },
+    "n03000684": {
+      "total": 858,
+      "train": 772,
+      "val": 86
+    },
+    "n03028079": {
+      "total": 941,
+      "train": 847,
+      "val": 94
+    },
+    "n03394916": {
+      "total": 956,
+      "train": 860,
+      "val": 96
+    },
+    "n03417042": {
+      "total": 961,
+      "train": 865,
+      "val": 96
+    },
+    "n03425413": {
+      "total": 931,
+      "train": 838,
+      "val": 93
+    },
+    "n03445777": {
+      "total": 951,
+      "train": 856,
+      "val": 95
+    },
+    "n03888257": {
+      "total": 960,
+      "train": 864,
+      "val": 96
+    }
+  },
+  "checks": [
+    {
+      "name": "jumlah latih",
+      "expected": 8522,
+      "actual": 8522,
+      "ok": true
+    },
+    {
+      "name": "jumlah validasi internal",
+      "expected": 947,
+      "actual": 947,
+      "ok": true
+    },
+    {
+      "name": "tidak ada duplikat di dalam split",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "irisan latih dan validasi kosong",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "gabungan sama dengan semua berkas train/",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "tidak ada path dari val/",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "class_to_idx sama dengan dataset",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "sha256 daftar latih cocok",
+      "expected": "cb9d21dc95e6260fe6e18f5244435e9503fcdfbdf155e35a79df4295264f4726",
+      "actual": "cb9d21dc95e6260fe6e18f5244435e9503fcdfbdf155e35a79df4295264f4726",
+      "ok": true
+    },
+    {
+      "name": "sha256 daftar validasi cocok",
+      "expected": "a1f38719efe7899c08ed6285c59f970f8a6ae5af3acf19e475a922152a39a011",
+      "actual": "a1f38719efe7899c08ed6285c59f970f8a6ae5af3acf19e475a922152a39a011",
+      "ok": true
+    },
+    {
+      "name": "stratifikasi: selisih validasi per kelas paling banyak 1 gambar dari 10%",
+      "expected": "<= 1",
+      "actual": 0.5,
+      "ok": true
+    },
+    {
+      "name": "split hasil ulang identik (sha256 latih)",
+      "expected": "cb9d21dc95e6260fe6e18f5244435e9503fcdfbdf155e35a79df4295264f4726",
+      "actual": "cb9d21dc95e6260fe6e18f5244435e9503fcdfbdf155e35a79df4295264f4726",
+      "ok": true
+    },
+    {
+      "name": "split hasil ulang identik (sha256 validasi)",
+      "expected": "a1f38719efe7899c08ed6285c59f970f8a6ae5af3acf19e475a922152a39a011",
+      "actual": "a1f38719efe7899c08ed6285c59f970f8a6ae5af3acf19e475a922152a39a011",
+      "ok": true
+    },
+    {
+      "name": "class_to_idx train/ dan val/ sama",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "jumlah per kelas tercatat di split",
+      "expected": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "name": "len(loader_latih) B=32",
+      "expected": 266,
+      "actual": 266,
+      "ok": true
+    },
+    {
+      "name": "len(loader_latih) B=64",
+      "expected": 133,
+      "actual": 133,
+      "ok": true
+    },
+    {
+      "name": "len(loader_valid) B=64",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "len(loader_latih) B=128",
+      "expected": 66,
+      "actual": 66,
+      "ok": true
+    },
+    {
+      "name": "len(loader_uji) B=64",
+      "expected": 62,
+      "actual": 62,
+      "ok": true
+    },
+    {
+      "name": "jumlah gambar loader_uji",
+      "expected": 3925,
+      "actual": 3925,
+      "ok": true
+    },
+    {
+      "name": "bentuk X batch latih",
+      "expected": [
+        64,
+        3,
+        128,
+        128
+      ],
+      "actual": [
+        64,
+        3,
+        128,
+        128
+      ],
+      "ok": true
+    },
+    {
+      "name": "dtype X batch latih",
+      "expected": "torch.float32",
+      "actual": "torch.float32",
+      "ok": true
+    },
+    {
+      "name": "bentuk y batch latih",
+      "expected": [
+        64
+      ],
+      "actual": [
+        64
+      ],
+      "ok": true
+    },
+    {
+      "name": "dtype y batch latih",
+      "expected": "torch.int64",
+      "actual": "torch.int64",
+      "ok": true
+    },
+    {
+      "name": "label di rentang 0 sampai 9",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "bentuk X batch validasi",
+      "expected": [
+        64,
+        3,
+        128,
+        128
+      ],
+      "actual": [
+        64,
+        3,
+        128,
+        128
+      ],
+      "ok": true
+    },
+    {
+      "name": "epoch sama memberi batch pertama identik",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "epoch berbeda memberi batch pertama berbeda",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "transformasi eval deterministik",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ]
+}
