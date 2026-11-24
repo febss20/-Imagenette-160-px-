@@ -21,12 +21,23 @@ py -3.13 -m venv .venv
 .venv\Scripts\python scripts\check_repo.py --repo .
 ```
 
+Dataset lokal untuk tes data asli dan fixture: ekstrak `imagenette2-160.tgz` ke `data/imagenette2-160` (diabaikan git).
+
+```
+.venv\Scripts\python scripts\check_data.py --data-root data\imagenette2-160 --out results\data_check_tahap1.json
+.venv\Scripts\python scripts\check_model.py --out results\model_check_tahap2.json
+.venv\Scripts\python scripts\make_fixtures.py --data-root data\imagenette2-160
+```
+
+`make_fixtures.py` menulis fixture ke `bench/fixtures/`. Berkas `.pt` tidak masuk git dan diunggah manual ke `MyDrive/imagenette_rx/fixtures/`. Yang di-commit hanya `MANIFEST.json` dan fixture JSON.
+
 ## Colab
 
 1. Di Colab Secrets, buat `GITHUB_TOKEN` berisi token fine-grained read-only untuk repo ini, lalu aktifkan Notebook access.
 2. File > Open notebook > GitHub, centang "Include private repos", pilih repo ini, branch `plan/uas`, lalu buka `notebooks/00_setup.ipynb`.
 3. Runtime > Change runtime type > T4 GPU, lalu jalankan semua sel.
 4. Salin `env.json` dan `data_check.json` dari `MyDrive/imagenette_rx/results/` ke folder `results/` di laptop.
+5. Tahap 1 sampai 4 dijalankan lewat `notebooks/01_sanity.ipynb` dengan cara yang sama. Berkas JSON yang perlu disalin disebut di sel penutup setiap tahap.
 
 ## Struktur
 

@@ -1,0 +1,134 @@
+{
+  "created_utc": "2026-11-24T11:11:36+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.17",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "pillow": "11.3.0"
+  },
+  "torch_num_threads": 8,
+  "device": "cpu",
+  "files": {
+    "complexity_ref.json": {
+      "sha256": "df3e5c73e8cbadf6aac98f6cf65a14ca0b1da9406e45a076a83ee178361461b6",
+      "bytes": 2007
+    },
+    "eval_tensors.pt": {
+      "sha256": "31e6f4575442558913441c4dfe342d0f1531c81003934e9ed477dae97985ff11",
+      "bytes": 6295053
+    },
+    "fixed_batch.pt": {
+      "sha256": "1659ed3098cdb8900b82c8a95af94c63ada75b703716a8a4d96bae358259f1ad",
+      "bytes": 12588613
+    },
+    "fixed_input.pt": {
+      "sha256": "a3e04342570f681f00565b35be18636c263e97bd81bcc29223302f413202cb45",
+      "bytes": 788037
+    },
+    "init_state_seed0.pt": {
+      "sha256": "56cc06ff1edbb430fe698479636cf23afd6ebb9018795ce7c62b684617d6c5eb",
+      "bytes": 92373557
+    },
+    "logits_ref.pt": {
+      "sha256": "f279e110821a84f5e838691d7c12fc99a5591c9e78bc7826c50028cacc958d13",
+      "bytes": 1726
+    },
+    "lr_schedule_ref.json": {
+      "sha256": "b7461e3fa67be13702b8eda9cd2d6c304f711f1e1ee8cf4020271bb40c93b792",
+      "bytes": 9047
+    },
+    "sgd_step_ref.pt": {
+      "sha256": "f7311c26389eaa5aadbda6d0b51354db30e4e1d0be6a748247660b285fb6d848",
+      "bytes": 184744221
+    },
+    "split_seed0.json": {
+      "sha256": "1bbab92055bf712312a62deba778dc8d4f7a8a4d0a0ebdee0ced0a9e46636602",
+      "bytes": 425752
+    }
+  },
+  "pending": {
+    "preds_ref.json": "Tahap 6",
+    "metrics_ref.json": "Tahap 6"
+  },
+  "info": {
+    "eval_tensors_x_sha256": "7c5fc15d3e412d8f548a88ba0963fbcc34242e2b43e5e87603ee522c9b5b44f2",
+    "logits_ref_abs_max": 0.17334873974323273,
+    "fixed_batch_x_sha256": "d69c845cb0532f7d8d69f9d6c93bbbf4740ce9d81ddaf43934925136dac49468",
+    "fixed_batch_y": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3
+    ],
+    "sgd_step_loss": [
+      2.5372047424316406,
+      7.469738483428955
+    ]
+  },
+  "seconds": 19.3
+}
