@@ -7,14 +7,22 @@ Langkah:
    Detik per batch (tanpa 5 langkah pertama) dan memori puncak dicatat lalu dibandingkan dengan 0,33 detik dan 3,8 GB.
 3. Checkpoint lengkap disimpan atomik ke --ckpt-dir (Drive), ukurannya dicatat, lalu dimuat ulang dan dicek.
 
+Mode --full-epoch (Tahap 4, N-11, R1, R7, R12): satu epoch penuh plus validasi internal untuk setiap pasangan
+arsitektur dan batch di --epoch-configs, memakai train_one_epoch dan evaluate_loader yang sama dengan runner.
+t_epoch_s = t_train_s + t_val_s dibandingkan dengan 45 detik (0,75 menit) untuk ResNeXt-50 dan 26,4 detik
+(0,44 menit) untuk ResNeXt-26. Waktu simpan checkpoint ke Drive dicatat terpisah.
+
 Pemakaian (Colab):
     python scripts/sanity_50batch.py --data-root /content/data/imagenette2-160 \
         --ckpt-dir /content/drive/MyDrive/imagenette_rx/runs/_sanity --out .../results/sanity_50batch_colab.json
+    python scripts/sanity_50batch.py --full-epoch --data-root /content/data/imagenette2-160 \
+        --ckpt-dir /content/drive/MyDrive/imagenette_rx/runs/_sanity --out .../results/sanity_full_epoch_colab.json
 """
 
 from __future__ import annotations
 
 import argparse
+import gc
 import statistics
 import sys
 import time
@@ -29,10 +37,12 @@ from rxnet.model import build_model
 from rxnet.train import (
     build_optimizer,
     build_scheduler,
+    evaluate_loader,
     get_rng_state,
     load_checkpoint,
     save_checkpoint,
     set_seed,
+    train_one_epoch,
     train_step,
 )
 from rxnet.train.engine import sync
@@ -41,6 +51,9 @@ from rxnet.train.engine import sync
 REPORT_S_PER_BATCH = 0.33
 REPORT_MEM_GB = 3.8
 REPORT_CKPT_MB = 184.0
+# 0,75 menit per epoch untuk ResNeXt-50 di semua batch (KOM-04, KOM-05) dan 0,44 menit untuk ResNeXt-26.
+REPORT_EPOCH_S = {"resnext50_32x4d": 45.0, "resnext26_32x4d": 26.4}
+DEFAULT_EPOCH_CONFIGS = "resnext50_32x4d:64,resnext50_32x4d:32,resnext26_32x4d:64,resnext50_32x4d:128"
 
 
 def ckpt_tensor_bytes_estimate(model: torch.nn.Module) -> int:
@@ -67,6 +80,109 @@ def measure_loader(loader, n_batches: int, skip: int) -> dict:
             "mean_s_per_batch": statistics.mean(steady), "images_per_s": bs / statistics.mean(steady)}
 
 
+def full_epoch(data_root, split_file, arch: str, batch_size: int, device: torch.device, num_workers: int,
+               ckpt_dir, lr: float = 0.01, keep_ckpt: bool = False, loader_kwargs: dict | None = None) -> dict:
+    """Satu epoch latih penuh (epoch 1, seed 0) dan validasi internal, dengan waktu dan memori puncak."""
+    loaders = build_loaders(data_root, split_file, batch_size, seed=0, num_workers=num_workers,
+                            **(loader_kwargs or {}))
+    train_loader, val_loader = loaders["train"], loaders["val_internal"]
+    set_loader_epoch(train_loader, 0, 1)
+    t0 = time.perf_counter()
+    it = iter(train_loader)
+    next(it)
+    first_batch_s = time.perf_counter() - t0
+    del it
+
+    set_seed(0)
+    model = build_model(arch, 10).to(device)
+    opt = build_optimizer(model, lr)
+    sched = build_scheduler(opt, 30)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+    set_loader_epoch(train_loader, 0, 1)
+    tr = train_one_epoch(model, train_loader, opt, device)
+    va = evaluate_loader(model, val_loader, device)
+    sched.step()
+    mem_gb = torch.cuda.max_memory_allocated(device) / 1e9 if device.type == "cuda" else None
+
+    ckpt_path = Path(ckpt_dir) / f"ckpt_epoch_{arch}_b{batch_size}.pt"
+    t0 = time.perf_counter()
+    size = save_checkpoint(ckpt_path, {"model": model.state_dict(), "optimizer": opt.state_dict(),
+                                       "scheduler": sched.state_dict(), "epoch": 1, "rng": get_rng_state(),
+                                       "config": {"run_id": "sanity_full_epoch", "arch": arch, "lr": lr,
+                                                  "batch_size": batch_size},
+                                       "config_sha256": "sanity", "n_resume": 0})
+    t_ckpt = time.perf_counter() - t0
+    if not keep_ckpt:
+        ckpt_path.unlink()
+    del model, opt, sched
+    t_epoch = tr["time_s"] + va["time_s"]
+    report_s = REPORT_EPOCH_S.get(arch)
+    return {
+        "arch": arch, "batch_size": batch_size, "lr": lr, "num_workers": num_workers, "oom": False,
+        "n_train": len(train_loader.dataset), "n_val": len(val_loader.dataset),
+        "expected_steps": len(train_loader), "train_steps": tr["steps"], "val_batches": len(val_loader),
+        "diverged": tr["diverged"], "train_loss": tr["loss"], "train_acc": tr["acc"],
+        "val_loss": va["loss"], "val_acc": va["acc"],
+        "loader_first_batch_s": first_batch_s,
+        "t_train_s": tr["time_s"], "t_val_s": va["time_s"], "t_epoch_s": t_epoch,
+        "s_per_step": tr["time_s"] / tr["steps"] if tr["steps"] else None,
+        "t_ckpt_save_s": t_ckpt, "ckpt_size_bytes": size,
+        "minutes_per_epoch_with_ckpt": (t_epoch + t_ckpt) / 60,
+        "report_t_epoch_s": report_s, "t_epoch_ratio_to_report": t_epoch / report_s if report_s else None,
+        "peak_mem_epoch_gb": mem_gb,
+    }
+
+
+def main_full_epoch(a, device: torch.device, nw: int) -> int:
+    checks: list[dict] = []
+    epochs = []
+    for item in a.epoch_configs.split(","):
+        arch, b = item.strip().split(":")
+        b = int(b)
+        try:
+            e = full_epoch(a.data_root, a.split_file, arch, b, device, nw, a.ckpt_dir, a.epoch_lr, a.keep_ckpt)
+        except torch.cuda.OutOfMemoryError as err:
+            e = {"arch": arch, "batch_size": b, "oom": True, "error": str(err).splitlines()[0]}
+        gc.collect()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        epochs.append(e)
+        base = arch == "resnext50_32x4d" and b == 64
+        name = f"{arch} B = {b}"
+        if e["oom"]:
+            checks.append({"name": f"{name}: epoch penuh tanpa OOM", "expected": "tanpa OOM", "actual": "OOM",
+                           "ok": False, "blocking": base})
+            print(f"{name}: OOM")
+            continue
+        ok_steps = e["train_steps"] == e["expected_steps"] and not e["diverged"]
+        checks.append({"name": f"{name}: langkah latih penuh tanpa divergen", "expected": e["expected_steps"],
+                       "actual": e["train_steps"], "ok": ok_steps, "blocking": True})
+        checks.append({"name": f"{name}: t_epoch_s", "expected": f"Laporan {e['report_t_epoch_s']}",
+                       "actual": round(e["t_epoch_s"], 2), "ok": True, "blocking": False})
+        print(f"{name}: latih {e['t_train_s']:.1f} detik ({e['train_steps']} langkah, {e['s_per_step']:.4f} "
+              f"detik per langkah), validasi {e['t_val_s']:.1f} detik, epoch {e['t_epoch_s']:.1f} detik, "
+              f"checkpoint {e['t_ckpt_save_s']:.1f} detik")
+    report = {
+        "ok": all(c["ok"] for c in checks if c["blocking"]),
+        "mode": "full_epoch",
+        "device": str(device),
+        "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
+        "torch": torch.__version__,
+        "num_workers": nw,
+        "cudnn_benchmark": torch.backends.cudnn.benchmark if device.type == "cuda" else None,
+        "epochs": epochs,
+        "checks": checks,
+    }
+    for c in checks:
+        status = "LULUS" if c["ok"] and c["blocking"] else ("CATAT" if not c["blocking"] else "GAGAL")
+        print(f"[{status}] {c['name']}: harapan {c['expected']}, hasil {c['actual']}")
+    if a.out:
+        write_json(a.out, report)
+        print(f"hasil ditulis ke {a.out}")
+    return 0 if report["ok"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Uji 50 batch")
     p.add_argument("--data-root", required=True)
@@ -80,6 +196,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--num-workers", type=int, default=None)
     p.add_argument("--ckpt-dir", required=True)
     p.add_argument("--keep-ckpt", action="store_true")
+    p.add_argument("--full-epoch", action="store_true", help="mode Tahap 4: satu epoch penuh per konfigurasi")
+    p.add_argument("--epoch-configs", default=DEFAULT_EPOCH_CONFIGS)
+    p.add_argument("--epoch-lr", type=float, default=0.01)
     p.add_argument("--out")
     a = p.parse_args(argv)
     device = torch.device(a.device)
@@ -87,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     if device.type == "cuda":
         torch.backends.cudnn.benchmark = True       # N-12
         torch.backends.cudnn.deterministic = False
+    if a.full_epoch:
+        return main_full_epoch(a, device, nw)
 
     checks: list[dict] = []
 

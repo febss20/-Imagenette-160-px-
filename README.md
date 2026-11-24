@@ -29,6 +29,12 @@ Dataset lokal untuk tes data asli dan fixture: ekstrak `imagenette2-160.tgz` ke 
 .venv\Scripts\python scripts\make_fixtures.py --data-root data\imagenette2-160
 ```
 
+Proyeksi waktu 9 run dari hasil epoch penuh Colab (Tahap 4), dengan anggaran menit GPU yang tersedia:
+
+```
+.venv\Scripts\python scripts\plan_decision.py --epoch-times results\sanity_full_epoch_colab.json --budget-min 240 --out results\plan_decision.json
+```
+
 `make_fixtures.py` menulis fixture ke `bench/fixtures/`. Berkas `.pt` tidak masuk git dan diunggah manual ke `MyDrive/imagenette_rx/fixtures/`. Yang di-commit hanya `MANIFEST.json` dan fixture JSON.
 
 ## Colab
