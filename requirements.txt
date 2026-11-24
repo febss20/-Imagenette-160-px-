@@ -1,11 +1,12 @@
-# BELUM DIPATOK. Nomor versi diisi dari results/env.json hasil notebooks/00_setup.ipynb di Colab (Tahap 0).
-# Torch dan torchvision memakai versi bawaan Colab supaya tidak dipasang ulang setiap sesi.
-# Di laptop, torch dipasang versi CPU dengan nomor versi yang sama.
-torch
-torchvision
-numpy
-scikit-learn
-pandas
-matplotlib
-pillow
+# Dipatok dari results/env.json hasil notebooks/00_setup.ipynb di Colab (24 November 2026, Python 3.13.16, Tesla T4).
+# Torch dan torchvision memakai versi bawaan Colab (2.14.1+cu130 dan 0.29.1+cu130) sehingga tidak dipasang ulang.
+# Di laptop, torch dipasang versi CPU dengan nomor versi yang sama:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.4.6
+scikit-learn==1.6.1
+pandas==2.2.3
+matplotlib==3.10.0
+pillow==11.3.0
 pytest
