@@ -45,7 +45,7 @@ Proyeksi waktu 9 run dari hasil epoch penuh Colab (Tahap 4), dengan anggaran men
 4. Salin `env.json` dan `data_check.json` dari `MyDrive/imagenette_rx/results/` ke folder `results/` di laptop.
 5. Tahap 1 sampai 4 dijalankan lewat `notebooks/01_sanity.ipynb` dengan cara yang sama. Berkas JSON yang perlu disalin disebut di sel penutup setiap tahap.
 6. Run resmi dijalankan lewat `notebooks/02_run.ipynb` dengan mengisi `RUN_IDS` per sesi. Bila sesi terputus, Run all lagi dan run lanjut dari checkpoint terakhir. Run ditolak bila working tree tidak bersih.
-7. Seleksi lr* (Tahap 5) serta evaluasi akhir val/ dan ringkasan 3 seed (Tahap 6) dijalankan lewat `notebooks/03_eval_report.ipynb`. Run all aman diulang: seleksi yang sudah lulus tidak diulang, dan model yang sudah dievaluasi tidak membaca val/ lagi.
+7. Seleksi lr* (Tahap 5), evaluasi akhir val/ dan ringkasan 3 seed (Tahap 6), serta ringkasan ablasi (Tahap 7) dijalankan lewat `notebooks/03_eval_report.ipynb`. Run all aman diulang: seleksi dan evaluasi yang sudah lulus tidak diulang, dan ringkasan ablasi tidak membaca val/.
 
 Config run dibuat di laptop lalu di-commit sebelum dijalankan di Colab. Perintah pertama membuat r01 sampai r03. Perintah kedua dijalankan setelah `results/lr_selection.json` ada, dengan nilai `lr_star` dari berkas itu, untuk membuat r04 sampai r09:
 
@@ -58,6 +58,12 @@ Setelah `results/runs/<run seed 0>/eval_val.json` disalin dari Drive (Tahap 6), 
 
 ```
 .venv\Scripts\python scripts\make_fixtures.py --from-eval results\runs\r01\eval_val.json
+```
+
+Setelah `results/ablation.csv` dan folder `results/runs/r06` sampai `r09` disalin dari Drive (Tahap 7), tabel ablasi dibuat ulang di laptop untuk dibandingkan. Bobot tidak ada di laptop, jadi cek sha256 bobot dilewati:
+
+```
+.venv\Scripts\python scripts\summarize.py --ablation --runs-dir results\runs --lr-selection results\lr_selection.json --final-metrics results\final_metrics.json --val-access-log results\val_access_log.jsonl --out-csv <folder sementara>\ablation.csv --out <folder sementara>\ablation.json --no-check-weights
 ```
 
 ## Struktur
