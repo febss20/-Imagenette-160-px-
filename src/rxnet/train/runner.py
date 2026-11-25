@@ -170,6 +170,10 @@ def run_training(cfg: dict, out_dir: str | None = None, resume: bool = True,
     write_csv_rows(paths["log"], LOG_FIELDS, rows)
 
     git = git_info(repo_dir) if repo_dir else None
+    # Satu catatan per pemanggilan (sesi), disimpan di checkpoint supaya commit setiap sesi tetap terlacak (R14).
+    ckpt_info.setdefault("sessions", []).append({
+        "start_epoch": start, "commit": git["commit"] if git else None,
+        "clean": git["clean"] if git else None, "utc": _now()})
     lr_diffs = [float(r["lr"]) - lr_at_epoch(lr0, int(r["epoch"]), epochs) for r in rows]
     base_extra = {"config_sha256": cfg_sha, "git": git, "device": str(device), "cudnn": cudnn}
 
@@ -179,6 +183,7 @@ def run_training(cfg: dict, out_dir: str | None = None, resume: bool = True,
                  "checkpoint": {"size_bytes": ckpt_info["size_bytes"],
                                 "mean_save_s": (sum(ckpt_info["save_s"]) / len(ckpt_info["save_s"])
                                                 if ckpt_info["save_s"] else None)},
+                 "sessions": ckpt_info["sessions"],
                  "weights_final": "weights_final.pt" if weights else None, "weights_sha256": weights}
         summary = _summary(cfg, out, status, read_csv_rows(paths["log"]), extra)
         write_json(paths["summary"], summary)

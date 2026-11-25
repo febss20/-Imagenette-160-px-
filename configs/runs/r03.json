@@ -1,0 +1,38 @@
+{
+  "run_id": "r03",
+  "stage": "lr_search",
+  "arch": "resnext50_32x4d",
+  "num_classes": 10,
+  "lr": 0.1,
+  "epochs": 30,
+  "batch_size": 64,
+  "seed": 0,
+  "optimizer": {
+    "name": "sgd",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "nesterov": false
+  },
+  "scheduler": {
+    "name": "cosine",
+    "t_max": 30,
+    "eta_min": 0.0,
+    "step": "per_epoch"
+  },
+  "data": {
+    "root": "/content/data/imagenette2-160",
+    "split_file": "splits/split_seed0.json",
+    "img_size": 128,
+    "resize_eval": 146,
+    "num_workers": 2
+  },
+  "precision": "fp32",
+  "cudnn_benchmark": true,
+  "impl": {
+    "data": "rxnet.data",
+    "model": "rxnet.model",
+    "train": "rxnet.train",
+    "evaluation": "rxnet.evaluation"
+  },
+  "out_dir": "/content/drive/MyDrive/imagenette_rx/runs/r03"
+}

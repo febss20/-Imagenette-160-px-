@@ -6,9 +6,15 @@ Sesi A, B, C adalah KEPUTUSAN Bagian 6 (A = seleksi lr, B = seed tambahan dan ab
 Aturan keputusan Tahap 4: proyeksi = jumlah (epoch run x menit per epoch terukur pada arsitektur dan batch run itu).
 Pilihan diperiksa berurutan: rencana penuh, tanpa ablasi batch, lalu ResNeXt-26 untuk r01 sampai r07 [L 6.6].
 Pilihan pertama yang muat dalam anggaran dipakai.
+
+Tahap 5 menambah make_run_configs (configs/runs/rNN.json dari base.json) dan select_lr (PRT-01, N-06, R6).
 """
 
 from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
 
 N_TRAIN = 8522
 LR_STAR = "LR_STAR"
@@ -102,3 +108,83 @@ def decide_plan(epoch_minutes: dict[str, float], budget_minutes: float | None) -
                 "Urutan pilihan: penuh, tanpa_ablasi_batch, resnext26. Pilihan pertama yang muat dipakai (ABL-07, ABL-08).",
         "budget_minutes": budget_minutes, "status": status, "decision": decision, "options": options,
     }
+
+
+DEFAULT_RUNS_ROOT = "/content/drive/MyDrive/imagenette_rx/runs"
+
+
+def run_config(run: dict, base_cfg: dict, lr: float, runs_root: str = DEFAULT_RUNS_ROOT) -> dict:
+    """Config satu run: base.json (Tabel 6.4) dengan nilai per run dari RUN_PLAN. T_max selalu sama dengan epoch."""
+    cfg = {k: copy.deepcopy(v) for k, v in base_cfg.items() if not k.startswith("_")}
+    cfg.update({"run_id": run["run_id"], "stage": run["stage"], "lr": lr, "epochs": run["epochs"],
+                "batch_size": run["batch_size"], "seed": run["seed"],
+                "out_dir": f"{runs_root.rstrip('/')}/{run['run_id']}"})
+    cfg["scheduler"]["t_max"] = run["epochs"]
+    return cfg
+
+
+def make_run_configs(lr_star: float | None, base_cfg: dict, out_dir: str,
+                     runs_root: str = DEFAULT_RUNS_ROOT) -> list[str]:
+    """Tulis configs/runs/rNN.json. Tanpa lr_star hanya r01 sampai r03 yang ditulis.
+
+    Berkas yang sudah ada tidak boleh berubah isi. Bila berbeda, ValueError supaya config run resmi tidak
+    tertimpa diam-diam.
+    """
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for run in RUN_PLAN:
+        lr = run["lr"]
+        if lr == LR_STAR:
+            if lr_star is None:
+                continue
+            lr = float(lr_star)
+        cfg = run_config(run, base_cfg, lr, runs_root)
+        text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
+        path = out / f"{run['run_id']}.json"
+        if path.exists() and path.read_text(encoding="utf-8") != text:
+            raise ValueError(f"{path} sudah ada dengan isi berbeda. Hapus manual bila memang harus diganti")
+        if not path.exists():
+            path.write_text(text, encoding="utf-8")
+        written.append(str(path))
+    return written
+
+
+LR_RULE = ("lr* = kandidat dengan akurasi validasi internal tertinggi pada epoch terakhir (PRT-01). "
+           "Bila seri, pilih loss validasi internal epoch terakhir yang lebih kecil, lalu lr yang lebih kecil (N-06). "
+           "Run divergen tidak ikut seleksi (R6).")
+
+
+def select_lr(summaries: list[dict]) -> dict:
+    """Pilih lr* dari run_summary.json r01 sampai r03. Semua run harus berstatus selesai atau divergen."""
+    if not summaries:
+        raise ValueError("tidak ada ringkasan run")
+    pending = [s["run_id"] for s in summaries if s.get("status") not in ("selesai", "divergen")]
+    if pending:
+        raise ValueError(f"run belum selesai: {pending}")
+    candidates = []
+    for s in summaries:
+        complete = s["status"] == "selesai" and s.get("epochs_done") == s.get("epochs")
+        candidates.append({"run_id": s["run_id"], "lr": s["lr"], "seed": s.get("seed"), "status": s["status"],
+                           "epochs_done": s.get("epochs_done"), "epochs": s.get("epochs"),
+                           "val_acc_last": s["final"]["val_acc"] if complete else None,
+                           "val_loss_last": s["final"]["val_loss"] if complete else None,
+                           "weights_sha256": s.get("weights_sha256"), "eligible": complete})
+    eligible = [c for c in candidates if c["eligible"]]
+    if not eligible:
+        raise ValueError("semua kandidat divergen atau tidak lengkap, lr* tidak bisa dipilih")
+    best_acc = max(c["val_acc_last"] for c in eligible)
+    tied = [c for c in eligible if c["val_acc_last"] == best_acc]
+    tie_break = None
+    if len(tied) > 1:
+        tie_break = "val_loss"
+        best_loss = min(c["val_loss_last"] for c in tied)
+        tied = [c for c in tied if c["val_loss_last"] == best_loss]
+        if len(tied) > 1:
+            tie_break = "lr"
+            tied = [min(tied, key=lambda c: c["lr"])]
+    chosen = tied[0]
+    return {"rule": LR_RULE, "candidates": candidates, "tie_break_used": tie_break,
+            "excluded": [c["run_id"] for c in candidates if not c["eligible"]],
+            "lr_star": chosen["lr"], "run_id": chosen["run_id"], "seed0_run_id": chosen["run_id"],
+            "val_acc_last": chosen["val_acc_last"], "val_loss_last": chosen["val_loss_last"]}

@@ -232,6 +232,7 @@ def test_resume_matches_uninterrupted_run(full_run, fake_data, tmp_path):
 
     s2 = run_training(cfg, log=lambda *_: None)
     assert s2["status"] == "selesai" and s2["epochs_done"] == 3 and s2["time"]["n_resume"] == 1
+    assert [x["start_epoch"] for x in s2["sessions"]] == [1, 3]
     rows = read_csv_rows(tmp_path / "epoch_log.csv")
     assert [int(r["epoch"]) for r in rows] == [1, 2, 3]
     assert abs(float(rows[2]["lr"]) - lr_at_epoch(0.05, 3, 3)) < 1e-12
