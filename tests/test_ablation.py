@@ -52,6 +52,19 @@ def test_committed_run_configs_match_generator():
         assert committed == run_config(run, BASE, run["lr"])
 
 
+LR_SELECTION = REPO_ROOT / "results" / "lr_selection.json"
+
+
+@pytest.mark.skipif(not LR_SELECTION.exists(), reason="lr_selection.json belum ada")
+def test_committed_r04_to_r09_use_lr_star_from_selection():
+    sel = read_json(LR_SELECTION)
+    assert sel["ok"] is True and sel["lr_star"] in (0.01, 0.05, 0.1)
+    for run in RUN_PLAN[3:]:
+        committed = read_json(REPO_ROOT / "configs" / "runs" / f"{run['run_id']}.json")
+        assert committed == run_config(run, BASE, sel["lr_star"])
+        assert committed["lr"] == sel["lr_star"] and committed["scheduler"]["t_max"] == committed["epochs"]
+
+
 def summ(rid, lr, acc, loss, status="selesai", epochs_done=30):
     return {"run_id": rid, "lr": lr, "seed": 0, "status": status, "epochs": 30, "epochs_done": epochs_done,
             "final": {"val_acc": acc, "val_loss": loss}, "weights_sha256": "x" if status == "selesai" else None}
@@ -152,8 +165,11 @@ def test_select_lr_script(tmp_path):
     assert r["val_access_log"] == {"path": str(val_log), "exists": False, "lines": 0}
 
     val_log.write_text(json.dumps({"run_id": "r02"}) + "\n", encoding="utf-8")
+    assert mod.main(args) == 1 and read_json(out)["lr_star"] == 0.05, "seleksi yang lulus tidak boleh ditimpa"
+    out.unlink()
     assert mod.main(args) == 1 and read_json(out)["lr_star"] is None
     val_log.unlink()
+    out.unlink()
 
     (runs / "r01" / "weights_final.pt").write_bytes(b"lain")
     assert mod.main(args) == 1

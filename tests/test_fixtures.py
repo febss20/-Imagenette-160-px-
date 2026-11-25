@@ -74,7 +74,20 @@ def test_committed_fixture_json_matches_manifest():
     cx = read_json(FIXTURES / "complexity_ref.json")
     assert cx["resnext50_32x4d"]["params_total"] == 23_000_394
     assert cx["resnext50_32x4d"]["macs_total"] == 1_380_732_928
-    assert set(manifest["pending"]) == {"preds_ref.json", "metrics_ref.json"}
+    later = {"preds_ref.json", "metrics_ref.json"}
+    if later <= set(manifest["files"]):
+        assert not manifest.get("pending")
+        for name in later:
+            assert sha256_file(FIXTURES / name) == manifest["files"][name]["sha256"], name
+        from rxnet.evaluation import compute_metrics
+        preds = read_json(FIXTURES / "preds_ref.json")
+        ref = read_json(FIXTURES / "metrics_ref.json")
+        m = compute_metrics(preds["y_true"], preds["y_pred"])
+        assert preds["seed"] == 0 and preds["n_images"] == 3925 == len(preds["y_true"])
+        assert m["top1"] == ref["top1"] and m["confusion_matrix"] == ref["confusion_matrix"]
+        assert abs(m["f1_macro"] - ref["f1_macro"]) < 1e-12
+    else:
+        assert set(manifest["pending"]) == later
 
 
 @pytest.mark.skipif(not (FIXTURES / "init_state_seed0.pt").exists(), reason="fixture .pt tidak ada di laptop ini")

@@ -19,65 +19,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from rxnet.ablation import RUN_PLAN, select_lr, steps_per_epoch
-from rxnet.common.io import read_csv_rows, read_json, sha256_file, write_json
+from rxnet.ablation import RUN_PLAN, check_run, count_lines, select_lr
+from rxnet.common.io import read_json, write_json
 
 LR_RUNS = [r for r in RUN_PLAN if r["stage"] == "lr_search"]
-
-
-def count_lines(path: Path) -> int | None:
-    if not path.exists():
-        return None
-    with open(path, encoding="utf-8") as f:
-        return sum(1 for line in f if line.strip())
-
-
-def check_run(run_dir: Path, plan: dict, check_weights: bool) -> tuple[dict | None, list[dict]]:
-    rid = plan["run_id"]
-    checks: list[dict] = []
-
-    def add(name, expected, actual, ok):
-        checks.append({"name": f"{rid}: {name}", "expected": expected, "actual": actual, "ok": bool(ok)})
-
-    summary_path = run_dir / "run_summary.json"
-    if not summary_path.exists():
-        add("run_summary.json ada", True, False, False)
-        return None, checks
-    s = read_json(summary_path)
-    cfg = read_json(run_dir / "config.json") if (run_dir / "config.json").exists() else {}
-    add("status final", "selesai atau divergen", s.get("status"), s.get("status") in ("selesai", "divergen"))
-    want = {"lr": plan["lr"], "seed": plan["seed"], "batch_size": plan["batch_size"], "epochs": plan["epochs"]}
-    got = {k: cfg.get(k) for k in want}
-    add("config sesuai PRT-01", want, got, got == want)
-    add("config_sha256 summary sama dengan config", cfg.get("config_sha256"), s.get("config_sha256"),
-        cfg.get("config_sha256") == s.get("config_sha256"))
-    sessions = s.get("sessions") or [{"commit": (s.get("git") or {}).get("commit"),
-                                      "clean": (s.get("git") or {}).get("clean")}]
-    add("working tree bersih di setiap sesi run (R14)", True, [x.get("clean") for x in sessions],
-        all(x.get("clean") is True for x in sessions))
-
-    if s.get("status") == "selesai":
-        rows = read_csv_rows(run_dir / "epoch_log.csv")
-        epochs = [int(r["epoch"]) for r in rows]
-        expected_epochs = list(range(1, plan["epochs"] + 1))
-        add("baris log berurutan tanpa ganda", f"epoch 1 sampai {plan['epochs']}",
-            f"{len(epochs)} baris, epoch {epochs[:1]} sampai {epochs[-1:]}", epochs == expected_epochs)
-        spe = steps_per_epoch(plan["batch_size"])
-        steps = sorted({int(r["train_steps"]) for r in rows})
-        add("langkah latih per epoch", [spe], steps, steps == [spe])
-        last = rows[-1] if rows else {}
-        same = bool(rows) and float(last["val_acc"]) == s["final"]["val_acc"] and \
-            float(last["val_loss"]) == s["final"]["val_loss"]
-        add("epoch terakhir log sama dengan run_summary", s["final"], {"val_acc": last.get("val_acc"),
-            "val_loss": last.get("val_loss")}, same)
-        add("selisih lr terhadap rumus cosine", "< 1e-12", s.get("lr_max_abs_diff"),
-            s.get("lr_max_abs_diff") is not None and s["lr_max_abs_diff"] < 1e-12)
-        weights = run_dir / "weights_final.pt"
-        if check_weights:
-            sha = sha256_file(weights) if weights.exists() else None
-            add("weights_final.pt ada dan sha256 cocok (PRT-02)", s.get("weights_sha256"), sha,
-                sha is not None and sha == s.get("weights_sha256"))
-    return s, checks
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -123,8 +68,14 @@ def main(argv: list[str] | None = None) -> int:
     elif error:
         print("seleksi gagal:", error)
     if a.out:
-        write_json(a.out, report)
-        print(f"hasil ditulis ke {a.out}")
+        out = Path(a.out)
+        if not report["ok"] and out.exists() and read_json(out).get("ok") is True:
+            # Seleksi yang sudah lulus tidak ditimpa hasil gagal, misalnya saat notebook dijalankan ulang
+            # sesudah val/ dievaluasi di Tahap 6.
+            print(f"{a.out} sudah berisi seleksi yang lulus dan tidak ditimpa")
+        else:
+            write_json(a.out, report)
+            print(f"hasil ditulis ke {a.out}")
     return 0 if report["ok"] else 1
 
 

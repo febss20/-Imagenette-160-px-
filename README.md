@@ -45,13 +45,19 @@ Proyeksi waktu 9 run dari hasil epoch penuh Colab (Tahap 4), dengan anggaran men
 4. Salin `env.json` dan `data_check.json` dari `MyDrive/imagenette_rx/results/` ke folder `results/` di laptop.
 5. Tahap 1 sampai 4 dijalankan lewat `notebooks/01_sanity.ipynb` dengan cara yang sama. Berkas JSON yang perlu disalin disebut di sel penutup setiap tahap.
 6. Run resmi dijalankan lewat `notebooks/02_run.ipynb` dengan mengisi `RUN_IDS` per sesi. Bila sesi terputus, Run all lagi dan run lanjut dari checkpoint terakhir. Run ditolak bila working tree tidak bersih.
-7. Seleksi lr* dan langkah sesudahnya dijalankan lewat `notebooks/03_eval_report.ipynb`.
+7. Seleksi lr* (Tahap 5) serta evaluasi akhir val/ dan ringkasan 3 seed (Tahap 6) dijalankan lewat `notebooks/03_eval_report.ipynb`. Run all aman diulang: seleksi yang sudah lulus tidak diulang, dan model yang sudah dievaluasi tidak membaca val/ lagi.
 
 Config run dibuat di laptop lalu di-commit sebelum dijalankan di Colab. Perintah pertama membuat r01 sampai r03. Perintah kedua dijalankan setelah `results/lr_selection.json` ada, dengan nilai `lr_star` dari berkas itu, untuk membuat r04 sampai r09:
 
 ```
 .venv\Scripts\python scripts\make_run_configs.py
 .venv\Scripts\python scripts\make_run_configs.py --lr-star <lr_star>
+```
+
+Setelah `results/runs/<run seed 0>/eval_val.json` disalin dari Drive (Tahap 6), fixture prediksi dan metrik dibuat di laptop lalu diunggah juga ke `MyDrive/imagenette_rx/fixtures/`:
+
+```
+.venv\Scripts\python scripts\make_fixtures.py --from-eval results\runs\r01\eval_val.json
 ```
 
 ## Struktur
