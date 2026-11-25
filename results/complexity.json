@@ -1,0 +1,547 @@
+{
+  "ok": true,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "gpu_total_mem_gb": 15.637086208,
+  "torch": "2.14.1+cu130",
+  "cudnn_benchmark": true,
+  "params_total": 23000394,
+  "params_by_part": {
+    "stem": 9536,
+    "tahap1": 205824,
+    "tahap2": 1197056,
+    "tahap3": 7022592,
+    "tahap4": 14544896,
+    "fc": 20490
+  },
+  "macs_total": 1380732928,
+  "macs_by_part": {
+    "stem": 38535168,
+    "tahap1": 207093760,
+    "tahap2": 354418688,
+    "tahap3": 498073600,
+    "tahap4": 282591232,
+    "fc": 20480
+  },
+  "macs_convention": "conv+linear",
+  "input_shape": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "feature_shapes": [
+    [
+      1,
+      256,
+      32,
+      32
+    ],
+    [
+      1,
+      512,
+      16,
+      16
+    ],
+    [
+      1,
+      1024,
+      8,
+      8
+    ],
+    [
+      1,
+      2048,
+      4,
+      4
+    ],
+    [
+      1,
+      10
+    ]
+  ],
+  "receptive_field": 427,
+  "final_feature_map": [
+    2048,
+    4,
+    4
+  ],
+  "models": {
+    "resnext50_32x4d": {
+      "params_total": 23000394,
+      "params_by_part": {
+        "stem": 9536,
+        "tahap1": 205824,
+        "tahap2": 1197056,
+        "tahap3": 7022592,
+        "tahap4": 14544896,
+        "fc": 20490
+      },
+      "macs_total": 1380732928,
+      "macs_by_part": {
+        "stem": 38535168,
+        "tahap1": 207093760,
+        "tahap2": 354418688,
+        "tahap3": 498073600,
+        "tahap4": 282591232,
+        "fc": 20480
+      },
+      "macs_convention": "conv+linear",
+      "input_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "feature_shapes": [
+        [
+          1,
+          256,
+          32,
+          32
+        ],
+        [
+          1,
+          512,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          8,
+          8
+        ],
+        [
+          1,
+          2048,
+          4,
+          4
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "receptive_field": 427,
+      "final_feature_map": [
+        2048,
+        4,
+        4
+      ]
+    },
+    "resnext26_32x4d": {
+      "params_total": 13360970,
+      "params_by_part": {
+        "stem": 9536,
+        "tahap1": 134656,
+        "tahap2": 631808,
+        "tahap3": 2516992,
+        "tahap4": 10047488,
+        "fc": 20490
+      },
+      "macs_total": 806113280,
+      "macs_by_part": {
+        "stem": 38535168,
+        "tahap1": 135266304,
+        "tahap2": 210763776,
+        "tahap3": 210763776,
+        "tahap4": 210763776,
+        "fc": 20480
+      },
+      "macs_convention": "conv+linear",
+      "input_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "feature_shapes": [
+        [
+          1,
+          256,
+          32,
+          32
+        ],
+        [
+          1,
+          512,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          8,
+          8
+        ],
+        [
+          1,
+          2048,
+          4,
+          4
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "receptive_field": 195,
+      "final_feature_map": [
+        2048,
+        4,
+        4
+      ]
+    }
+  },
+  "inference": {
+    "resnext50_32x4d": {
+      "batch_size": 1,
+      "input_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "n_warmup": 20,
+      "n_iter": 200,
+      "ms_per_image_mean": 6.988554360001444,
+      "ms_per_image_median": 6.617465000033462,
+      "ms_per_image_min": 4.9062239999670965,
+      "ms_per_image_max": 12.850114000002577
+    },
+    "resnext26_32x4d": {
+      "batch_size": 1,
+      "input_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "n_warmup": 20,
+      "n_iter": 200,
+      "ms_per_image_mean": 4.1065202900011855,
+      "ms_per_image_median": 3.9685455000153524,
+      "ms_per_image_min": 3.6429329999805304,
+      "ms_per_image_max": 6.443339999975706
+    }
+  },
+  "train_step": [
+    {
+      "arch": "resnext50_32x4d",
+      "batch_size": 64,
+      "oom": false,
+      "img_size": 128,
+      "lr": 0.01,
+      "n_warmup": 5,
+      "n_iter": 30,
+      "s_per_batch": 0.2631664673666421,
+      "s_per_batch_median": 0.2630934329999661,
+      "s_per_batch_min": 0.2606470140000283,
+      "s_per_batch_max": 0.26911894500000244,
+      "s_first_step": 4.010795053999971,
+      "peak_mem_gb": 2.791950336,
+      "peak_steady_gb": 2.791950336,
+      "peak_first_gb": 7.602433536,
+      "peak_reserved_gb": 2.942304256,
+      "activation_gb": 2.332836864,
+      "activation_elements_per_image": 9112644.0,
+      "static_gb": 0.309863936,
+      "nonfinite_steps": 0,
+      "report": {
+        "s_per_batch_formula": 0.3272848421925926,
+        "mem_gb_rule": 3.778248568,
+        "s_per_batch_stated": 0.33,
+        "mem_gb_stated": 3.8
+      },
+      "effective_tflops": 2.0146998576886554,
+      "utilization_of_peak": 0.2487283774924266,
+      "s_per_batch_ratio_to_formula": 0.8040899957468252,
+      "peak_steady_ratio_to_rule": 0.7389535880848378
+    },
+    {
+      "arch": "resnext50_32x4d",
+      "batch_size": 32,
+      "oom": false,
+      "img_size": 128,
+      "lr": 0.01,
+      "n_warmup": 5,
+      "n_iter": 30,
+      "s_per_batch": 0.1377440978666679,
+      "s_per_batch_median": 0.13678294099992172,
+      "s_per_batch_min": 0.13533083599998008,
+      "s_per_batch_max": 0.14671193700007734,
+      "s_first_step": 2.215454496999996,
+      "peak_mem_gb": 1.405207552,
+      "peak_steady_gb": 1.405207552,
+      "peak_first_gb": 6.27781888,
+      "peak_reserved_gb": 1.579155456,
+      "activation_gb": 1.168129024,
+      "activation_elements_per_image": 9126008.0,
+      "static_gb": 0.30553856,
+      "nonfinite_steps": 0,
+      "report": {
+        "s_per_batch_formula": 0.1636424210962963,
+        "mem_gb_rule": 2.027126648,
+        "s_per_batch_stated": null,
+        "mem_gb_stated": null
+      },
+      "effective_tflops": 1.9245886123745897,
+      "utilization_of_peak": 0.23760353239192467,
+      "s_per_batch_ratio_to_formula": 0.8417383276528988,
+      "peak_steady_ratio_to_rule": 0.6932016573243727
+    },
+    {
+      "arch": "resnext26_32x4d",
+      "batch_size": 64,
+      "oom": false,
+      "img_size": 128,
+      "lr": 0.01,
+      "n_warmup": 5,
+      "n_iter": 30,
+      "s_per_batch": 0.16206961090000124,
+      "s_per_batch_median": 0.16163243599999078,
+      "s_per_batch_min": 0.15931376799994723,
+      "s_per_batch_max": 0.17136125100000754,
+      "s_first_step": 0.17484329000001253,
+      "peak_mem_gb": 1.892501504,
+      "peak_steady_gb": 1.892501504,
+      "peak_first_gb": 1.836566016,
+      "peak_reserved_gb": 2.185232384,
+      "activation_gb": 1.49385728,
+      "activation_elements_per_image": 5835380.0,
+      "static_gb": 0.19432192,
+      "nonfinite_steps": 0,
+      "report": {
+        "s_per_batch_formula": 0.1910787034074074,
+        "mem_gb_rule": 2.40428428,
+        "s_per_batch_stated": 0.19,
+        "mem_gb_stated": 2.4
+      },
+      "effective_tflops": 1.909966327438117,
+      "utilization_of_peak": 0.23579831202939716,
+      "s_per_batch_ratio_to_formula": 0.8481824923965776,
+      "peak_steady_ratio_to_rule": 0.7871371616670887
+    },
+    {
+      "arch": "resnext50_32x4d",
+      "batch_size": 128,
+      "oom": false,
+      "img_size": 128,
+      "lr": 0.01,
+      "n_warmup": 5,
+      "n_iter": 30,
+      "s_per_batch": 0.5452472890333373,
+      "s_per_batch_median": 0.5460046930000431,
+      "s_per_batch_min": 0.5375652270000728,
+      "s_per_batch_max": 0.5530460779999657,
+      "s_first_step": 6.899997766999945,
+      "peak_mem_gb": 5.319676928,
+      "peak_steady_gb": 5.319676928,
+      "peak_first_gb": 10.253105664,
+      "peak_reserved_gb": 5.622464512,
+      "activation_gb": 4.6653992959999995,
+      "activation_elements_per_image": 9112107.999999998,
+      "static_gb": 0.32048128,
+      "nonfinite_steps": 0,
+      "report": {
+        "s_per_batch_formula": 0.6545696843851851,
+        "mem_gb_rule": 7.280492408,
+        "s_per_batch_stated": null,
+        "mem_gb_stated": 7.3
+      },
+      "effective_tflops": 1.9448109326393463,
+      "utilization_of_peak": 0.24010011514066004,
+      "s_per_batch_ratio_to_formula": 0.8329858562659671,
+      "peak_steady_ratio_to_rule": 0.7306754309852169
+    }
+  ],
+  "report_ref": {
+    "t4_peak_tflops": 8.1,
+    "report_tflops": 1.62,
+    "report_act_elements": {
+      "resnext50_32x4d": 13680640,
+      "resnext26_32x4d": 8765440
+    },
+    "report_stated": {
+      "resnext50_32x4d:64": {
+        "s_per_batch": 0.33,
+        "mem_gb": 3.8
+      },
+      "resnext50_32x4d:128": {
+        "s_per_batch": null,
+        "mem_gb": 7.3
+      },
+      "resnext26_32x4d:64": {
+        "s_per_batch": 0.19,
+        "mem_gb": 2.4
+      }
+    }
+  },
+  "settings": {
+    "n_warmup": 5,
+    "n_iter": 30,
+    "inf_warmup": 20,
+    "inf_iter": 200,
+    "img_size": 128,
+    "lr": 0.01
+  },
+  "checks": [
+    {
+      "name": "resnext50_32x4d params_total",
+      "expected": 23000394,
+      "actual": 23000394,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext50_32x4d macs_total",
+      "expected": 1380732928,
+      "actual": 1380732928,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext50_32x4d receptive_field",
+      "expected": 427,
+      "actual": 427,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext26_32x4d params_total",
+      "expected": 13360970,
+      "actual": 13360970,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext26_32x4d macs_total",
+      "expected": 806113280,
+      "actual": 806113280,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext26_32x4d receptive_field",
+      "expected": 195,
+      "actual": 195,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "resnext50_32x4d peta akhir",
+      "expected": [
+        2048,
+        4,
+        4
+      ],
+      "actual": [
+        2048,
+        4,
+        4
+      ],
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "inferensi resnext50_32x4d ms per gambar (rata-rata)",
+      "expected": "berhingga dan positif",
+      "actual": 6.9886,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "inferensi resnext26_32x4d ms per gambar (rata-rata)",
+      "expected": "berhingga dan positif",
+      "actual": 4.1065,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "langkah latih resnext50_32x4d B = 64: semua loss berhingga",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "detik per batch resnext50_32x4d B = 64",
+      "expected": "rumus Laporan 0.3273",
+      "actual": 0.2632,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "memori puncak stabil resnext50_32x4d B = 64 (GB)",
+      "expected": "aturan Laporan 3.778",
+      "actual": 2.792,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "langkah latih resnext50_32x4d B = 32: semua loss berhingga",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "detik per batch resnext50_32x4d B = 32",
+      "expected": "rumus Laporan 0.1636",
+      "actual": 0.1377,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "memori puncak stabil resnext50_32x4d B = 32 (GB)",
+      "expected": "aturan Laporan 2.027",
+      "actual": 1.405,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "langkah latih resnext26_32x4d B = 64: semua loss berhingga",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "detik per batch resnext26_32x4d B = 64",
+      "expected": "rumus Laporan 0.1911",
+      "actual": 0.1621,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "memori puncak stabil resnext26_32x4d B = 64 (GB)",
+      "expected": "aturan Laporan 2.404",
+      "actual": 1.893,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "langkah latih resnext50_32x4d B = 128: semua loss berhingga",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "blocking": true
+    },
+    {
+      "name": "detik per batch resnext50_32x4d B = 128",
+      "expected": "rumus Laporan 0.6546",
+      "actual": 0.5452,
+      "ok": true,
+      "blocking": false
+    },
+    {
+      "name": "memori puncak stabil resnext50_32x4d B = 128 (GB)",
+      "expected": "aturan Laporan 7.280",
+      "actual": 5.32,
+      "ok": true,
+      "blocking": false
+    }
+  ],
+  "commit": "e27b58ab1be24a47974cf580075edb9f07979b4e"
+}

@@ -163,9 +163,11 @@ def test_plan_decision_script(tmp_path):
     ]}
     write_json(tmp_path / "fe.json", src)
     out = tmp_path / "plan_decision.json"
-    assert mod.main(["--epoch-times", str(tmp_path / "fe.json"), "--budget-min", "300", "--out", str(out)]) == 0
+    assert mod.main(["--epoch-times", str(tmp_path / "fe.json"), "--budget-min", "300", "--budget-note", "uji",
+                     "--out", str(out)]) == 0
     d = read_json(out)
     expected = 30 * 0.7 * 5 + 15 * 0.7 + 50 * 0.7 + 30 * 0.8 + 30 * 0.65
+    assert d["budget_note"] == "uji"
     assert d["decision"] == "penuh" and d["measured"]["options"][0]["minutes"] == pytest.approx(expected)
     assert d["report_based"]["options"][0]["minutes"] == pytest.approx(206.25)
     src["epochs"][3] = {"arch": "resnext50_32x4d", "batch_size": 128, "oom": True}

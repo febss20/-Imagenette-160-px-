@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Keputusan kontingensi Tahap 4")
     p.add_argument("--epoch-times", required=True, help="JSON dari sanity_50batch.py --full-epoch")
     p.add_argument("--budget-min", type=float, default=None, help="anggaran menit GPU yang tersedia")
+    p.add_argument("--budget-note", default=None, help="asal angka anggaran, misalnya sisa unit komputasi Colab")
     p.add_argument("--out")
     a = p.parse_args(argv)
 
@@ -59,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         "minutes_per_epoch_report": REPORT_EPOCH_MINUTES,
         "oom": oom,
         "budget_minutes": a.budget_min,
+        "budget_note": a.budget_note,
         "status": measured["status"],
         "decision": measured["decision"],
         "measured": measured,
