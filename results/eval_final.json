@@ -1,0 +1,412 @@
+{
+  "ok": true,
+  "lr_star": 0.01,
+  "run_ids": [
+    "r01",
+    "r04",
+    "r05"
+  ],
+  "runs": {
+    "r01": {
+      "seed": 0,
+      "top1": 0.8,
+      "f1_macro": 0.8005282406377727,
+      "loss": 0.6029250714733343,
+      "correct": 3140,
+      "n_images": 3925,
+      "weights_epoch": 30,
+      "weights_sha256": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "access_utc": "2026-11-25T15:03:18+00:00"
+    },
+    "r04": {
+      "seed": 1,
+      "top1": 0.7877707006369427,
+      "f1_macro": 0.7875707670133554,
+      "loss": 0.8001136745768748,
+      "correct": 3092,
+      "n_images": 3925,
+      "weights_epoch": 30,
+      "weights_sha256": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+      "access_utc": "2026-11-25T15:03:30+00:00"
+    },
+    "r05": {
+      "seed": 2,
+      "top1": 0.7954140127388535,
+      "f1_macro": 0.7960118373772403,
+      "loss": 0.6384081370359773,
+      "correct": 3122,
+      "n_images": 3925,
+      "weights_epoch": 30,
+      "weights_sha256": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230",
+      "access_utc": "2026-11-25T15:03:39+00:00"
+    }
+  },
+  "val_access_log": {
+    "path": "/content/drive/MyDrive/imagenette_rx/results/val_access_log.jsonl",
+    "lines": 3
+  },
+  "git": {
+    "commit": "d6f7e36873a552267282279c1a0a6fbfaa048f76",
+    "branch": "plan/uas",
+    "clean": true,
+    "dirty_files": []
+  },
+  "error": null,
+  "checks": [
+    {
+      "name": "lr_selection.json lulus dan berisi lr*",
+      "expected": true,
+      "actual": {
+        "ok": true,
+        "lr_star": 0.01
+      },
+      "ok": true
+    },
+    {
+      "name": "working tree bersih (R14)",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "r01: status final",
+      "expected": "selesai",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r01: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: config_sha256 summary sama dengan config",
+      "expected": "42668880d1a29d698121b942cfa85ca7d07eff917ae53af18f37ccc5e159555a",
+      "actual": "42668880d1a29d698121b942cfa85ca7d07eff917ae53af18f37ccc5e159555a",
+      "ok": true
+    },
+    {
+      "name": "r01: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r01: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r01: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r01: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r01: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.805702217529039,
+        "val_loss": 0.5864806210478608,
+        "train_acc": 0.803453947368421,
+        "train_loss": 0.6094126777541369
+      },
+      "actual": {
+        "val_acc": "0.805702217529039",
+        "val_loss": "0.5864806210478608"
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r01: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "actual": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "ok": true
+    },
+    {
+      "name": "r04: status final",
+      "expected": "selesai",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r04: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 1,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 1,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r04: config_sha256 summary sama dengan config",
+      "expected": "81da81a437a758cc1160dd02a3155c077a9dc76c6e72e6608c922eb84b8fc03a",
+      "actual": "81da81a437a758cc1160dd02a3155c077a9dc76c6e72e6608c922eb84b8fc03a",
+      "ok": true
+    },
+    {
+      "name": "r04: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r04: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r04: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r04: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r04: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.764519535374868,
+        "val_loss": 0.8234769867491193,
+        "train_acc": 0.7974624060150376,
+        "train_loss": 0.6321729847363063
+      },
+      "actual": {
+        "val_acc": "0.764519535374868",
+        "val_loss": "0.8234769867491193"
+      },
+      "ok": true
+    },
+    {
+      "name": "r04: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r04: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+      "actual": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+      "ok": true
+    },
+    {
+      "name": "r05: status final",
+      "expected": "selesai",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r05: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 2,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 2,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r05: config_sha256 summary sama dengan config",
+      "expected": "96fea3948876d8b247bef77464bba6047ccb776d9509e2b4e5124373cfd5538e",
+      "actual": "96fea3948876d8b247bef77464bba6047ccb776d9509e2b4e5124373cfd5538e",
+      "ok": true
+    },
+    {
+      "name": "r05: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r05: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r05: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r05: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r05: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.805702217529039,
+        "val_loss": 0.6501148892556727,
+        "train_acc": 0.7975798872180451,
+        "train_loss": 0.6146100060384077
+      },
+      "actual": {
+        "val_acc": "0.805702217529039",
+        "val_loss": "0.6501148892556727"
+      },
+      "ok": true
+    },
+    {
+      "name": "r05: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r05: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230",
+      "actual": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230",
+      "ok": true
+    },
+    {
+      "name": "r01: bobot sama dengan kandidat terpilih di lr_selection.json (PRT-02)",
+      "expected": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "actual": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "ok": true
+    },
+    {
+      "name": "log akses val/ sebelum evaluasi hanya memuat run akhir, paling banyak sekali per run (R10)",
+      "expected": "subset dari ['r01', 'r04', 'r05']",
+      "actual": {},
+      "ok": true
+    },
+    {
+      "name": "log akses val/ berisi tepat 3 baris untuk run akhir (R10)",
+      "expected": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "actual": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "ok": true
+    },
+    {
+      "name": "r01: eval_val.json berisi n_images 3925 dan weights_epoch 30 (PRT-04)",
+      "expected": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "actual": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: sha256 bobot di log akses sama dengan eval_val.json",
+      "expected": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "actual": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "ok": true
+    },
+    {
+      "name": "r04: eval_val.json berisi n_images 3925 dan weights_epoch 30 (PRT-04)",
+      "expected": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "actual": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r04: sha256 bobot di log akses sama dengan eval_val.json",
+      "expected": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+      "actual": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+      "ok": true
+    },
+    {
+      "name": "r05: eval_val.json berisi n_images 3925 dan weights_epoch 30 (PRT-04)",
+      "expected": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "actual": {
+        "n_images": 3925,
+        "weights_epoch": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r05: sha256 bobot di log akses sama dengan eval_val.json",
+      "expected": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230",
+      "actual": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230",
+      "ok": true
+    },
+    {
+      "name": "daftar berkas val/ sama untuk ketiga model",
+      "expected": 1,
+      "actual": 1,
+      "ok": true
+    }
+  ],
+  "commit": "d6f7e36873a552267282279c1a0a6fbfaa048f76",
+  "gpu": "Tesla T4"
+}

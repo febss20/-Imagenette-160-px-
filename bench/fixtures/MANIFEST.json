@@ -49,12 +49,17 @@
     "split_seed0.json": {
       "sha256": "1bbab92055bf712312a62deba778dc8d4f7a8a4d0a0ebdee0ced0a9e46636602",
       "bytes": 425752
+    },
+    "preds_ref.json": {
+      "sha256": "786ceeafb107eb444126591f4819233ebafbb6f053776a716f1df48c3aa0751f",
+      "bytes": 63367
+    },
+    "metrics_ref.json": {
+      "sha256": "a14e520a2817708384e77f3591a88ecef098490b9e9b9c0fc1e3c6a227305356",
+      "bytes": 3317
     }
   },
-  "pending": {
-    "preds_ref.json": "Tahap 6",
-    "metrics_ref.json": "Tahap 6"
-  },
+  "pending": {},
   "info": {
     "eval_tensors_x_sha256": "7c5fc15d3e412d8f548a88ba0963fbcc34242e2b43e5e87603ee522c9b5b44f2",
     "logits_ref_abs_max": 0.17334873974323273,
@@ -128,7 +133,14 @@
     "sgd_step_loss": [
       2.5372047424316406,
       7.469738483428955
-    ]
+    ],
+    "preds_ref": {
+      "run_id": "r01",
+      "weights_sha256": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "top1": 0.8,
+      "f1_macro": 0.8005282406377727,
+      "created_utc": "2026-11-25T15:10:14+00:00"
+    }
   },
   "seconds": 19.3
 }
