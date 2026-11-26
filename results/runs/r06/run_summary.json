@@ -1,0 +1,52 @@
+{
+  "run_id": "r06",
+  "status": "selesai",
+  "epochs_done": 15,
+  "epochs": 15,
+  "lr": 0.01,
+  "seed": 0,
+  "batch_size": 64,
+  "arch": "resnext50_32x4d",
+  "final": {
+    "val_acc": 0.7265047518479408,
+    "val_loss": 0.8544149872116201,
+    "train_acc": 0.7027725563909775,
+    "train_loss": 0.9131555669289783
+  },
+  "time": {
+    "mean_t_epoch_s": 43.040090335666676,
+    "total_s": 645.6013550350001,
+    "n_resume": 0
+  },
+  "gpu_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "config_sha256": "3541962a3d4c435500091d3eba7e2452bf7b3993704942687dfb8ceb537c2b0c",
+  "git": {
+    "commit": "5d8741caba067c3d73b6081d69cb4f90f1a41786",
+    "branch": "plan/uas",
+    "clean": true,
+    "dirty_files": []
+  },
+  "device": "cuda",
+  "cudnn": {
+    "benchmark": true,
+    "deterministic": false
+  },
+  "lr_max_abs_diff": 8.673617379884035e-19,
+  "checkpoint": {
+    "size_bytes": 184449993,
+    "mean_save_s": 0.6488178722666438
+  },
+  "sessions": [
+    {
+      "start_epoch": 1,
+      "commit": "5d8741caba067c3d73b6081d69cb4f90f1a41786",
+      "clean": true,
+      "utc": "2026-11-26T01:29:31+00:00"
+    }
+  ],
+  "weights_final": "weights_final.pt",
+  "weights_sha256": "9b0cd56b07b3bfbb3e652d8bac9e49d56651e65eb4f0e8fc5bdbb30894e86bea",
+  "updated_utc": "2026-11-26T01:40:33+00:00"
+}

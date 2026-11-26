@@ -1,0 +1,1149 @@
+{
+  "ok": true,
+  "complete": true,
+  "lr_star": 0.01,
+  "base_run_id": "r01",
+  "missing_runs": [],
+  "rows": [
+    {
+      "factor": "lr",
+      "value": 0.01,
+      "is_base": true,
+      "run_id": "r01",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.805702217529039,
+      "val_correct_last": 763,
+      "val_loss_last": 0.5864806210478608,
+      "train_acc_last": 0.803453947368421,
+      "t_epoch_mean_s": 43.20939330006668,
+      "gpu_mem_peak_mb": 2790.639616,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "lr",
+      "value": 0.05,
+      "is_base": false,
+      "run_id": "r02",
+      "status": "selesai",
+      "lr": 0.05,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.7972544878563886,
+      "val_correct_last": 755,
+      "val_loss_last": 0.6404164222628665,
+      "train_acc_last": 0.7731437969924813,
+      "t_epoch_mean_s": 43.4387392488334,
+      "gpu_mem_peak_mb": 2616.576,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "lr",
+      "value": 0.1,
+      "is_base": false,
+      "run_id": "r03",
+      "status": "selesai",
+      "lr": 0.1,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.7360084477296727,
+      "val_correct_last": 697,
+      "val_loss_last": 0.818276881668107,
+      "train_acc_last": 0.681390977443609,
+      "t_epoch_mean_s": 42.94215776826662,
+      "gpu_mem_peak_mb": 2790.639616,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "epochs",
+      "value": 15,
+      "is_base": false,
+      "run_id": "r06",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 15,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 15,
+      "val_acc_last": 0.7265047518479408,
+      "val_correct_last": 688,
+      "val_loss_last": 0.8544149872116201,
+      "train_acc_last": 0.7027725563909775,
+      "t_epoch_mean_s": 43.040090335666676,
+      "gpu_mem_peak_mb": 2790.639616,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "epochs",
+      "value": 30,
+      "is_base": true,
+      "run_id": "r01",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.805702217529039,
+      "val_correct_last": 763,
+      "val_loss_last": 0.5864806210478608,
+      "train_acc_last": 0.803453947368421,
+      "t_epoch_mean_s": 43.20939330006668,
+      "gpu_mem_peak_mb": 2790.639616,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "epochs",
+      "value": 50,
+      "is_base": false,
+      "run_id": "r07",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 50,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 50,
+      "val_acc_last": 0.8458289334741288,
+      "val_correct_last": 801,
+      "val_loss_last": 0.6480988167155507,
+      "train_acc_last": 0.8645441729323309,
+      "t_epoch_mean_s": 43.627396551879976,
+      "gpu_mem_peak_mb": 2564.409344,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "batch_size",
+      "value": 32,
+      "is_base": false,
+      "run_id": "r08",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 30,
+      "batch_size": 32,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.8109820485744457,
+      "val_correct_last": 768,
+      "val_loss_last": 0.5920172009573819,
+      "train_acc_last": 0.8092105263157895,
+      "t_epoch_mean_s": 43.93209402626656,
+      "gpu_mem_peak_mb": 1406.518272,
+      "gpu_mem_peak_epoch1_mb": 6275.983872,
+      "train_steps_per_epoch": 266
+    },
+    {
+      "factor": "batch_size",
+      "value": 64,
+      "is_base": true,
+      "run_id": "r01",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 30,
+      "batch_size": 64,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.805702217529039,
+      "val_correct_last": 763,
+      "val_loss_last": 0.5864806210478608,
+      "train_acc_last": 0.803453947368421,
+      "t_epoch_mean_s": 43.20939330006668,
+      "gpu_mem_peak_mb": 2790.639616,
+      "gpu_mem_peak_epoch1_mb": 7601.38496,
+      "train_steps_per_epoch": 133
+    },
+    {
+      "factor": "batch_size",
+      "value": 128,
+      "is_base": false,
+      "run_id": "r09",
+      "status": "selesai",
+      "lr": 0.01,
+      "epochs": 30,
+      "batch_size": 128,
+      "seed": 0,
+      "epochs_done": 30,
+      "val_acc_last": 0.7518479408658922,
+      "val_correct_last": 712,
+      "val_loss_last": 0.7633899338268051,
+      "train_acc_last": 0.7620738636363636,
+      "t_epoch_mean_s": 43.85405097306669,
+      "gpu_mem_peak_mb": 5319.414784,
+      "gpu_mem_peak_epoch1_mb": 10252.18816,
+      "train_steps_per_epoch": 66
+    }
+  ],
+  "reading": {
+    "rule": "bermakna bila |selisih akurasi validasi internal terhadap titik dasar| > 2 x sd akurasi validasi internal 3 run dasar (ABL-09, TEMUAN-07)",
+    "sd": 0.023776832627661414,
+    "k": 2.0,
+    "threshold": 0.04755366525532283,
+    "readings": [
+      {
+        "factor": "lr",
+        "value": 0.05,
+        "run_id": "r02",
+        "status": "selesai",
+        "diff": -0.008447729672650395,
+        "diff_correct": -8,
+        "ratio_to_sd": -0.35529247334745934,
+        "bermakna": false,
+        "t_epoch_ratio_to_base": 1.005307779888832
+      },
+      {
+        "factor": "lr",
+        "value": 0.1,
+        "run_id": "r03",
+        "status": "selesai",
+        "diff": -0.06969376979936637,
+        "diff_correct": -66,
+        "ratio_to_sd": -2.9311629051165653,
+        "bermakna": true,
+        "t_epoch_ratio_to_base": 0.9938153370970926
+      },
+      {
+        "factor": "epochs",
+        "value": 15,
+        "run_id": "r06",
+        "status": "selesai",
+        "diff": -0.0791974656810982,
+        "diff_correct": -75,
+        "ratio_to_sd": -3.330866937632463,
+        "bermakna": true,
+        "t_epoch_ratio_to_base": 0.9960818018613619
+      },
+      {
+        "factor": "epochs",
+        "value": 50,
+        "run_id": "r07",
+        "status": "selesai",
+        "diff": 0.040126715945089764,
+        "diff_correct": 38,
+        "ratio_to_sd": 1.6876392484004483,
+        "bermakna": false,
+        "t_epoch_ratio_to_base": 1.009673897731229
+      },
+      {
+        "factor": "batch_size",
+        "value": 32,
+        "run_id": "r08",
+        "status": "selesai",
+        "diff": 0.0052798310454066355,
+        "diff_correct": 5,
+        "ratio_to_sd": 0.22205779584216792,
+        "bermakna": false,
+        "t_epoch_ratio_to_base": 1.0167255467157592
+      },
+      {
+        "factor": "batch_size",
+        "value": 128,
+        "run_id": "r09",
+        "status": "selesai",
+        "diff": -0.053854276663146794,
+        "diff_correct": -51,
+        "ratio_to_sd": -2.2649895175900756,
+        "bermakna": true,
+        "t_epoch_ratio_to_base": 1.014919387285149
+      }
+    ],
+    "order_by_val_acc": {
+      "lr": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "epochs": [
+        50,
+        30,
+        15
+      ],
+      "batch_size": [
+        32,
+        64,
+        128
+      ]
+    }
+  },
+  "sd_source": {
+    "file": "final_metrics.json",
+    "key": "val_internal_acc_last",
+    "values": [
+      0.805702217529039,
+      0.764519535374868,
+      0.805702217529039
+    ],
+    "mean": 0.7919746568109821,
+    "sd": 0.023776832627661414,
+    "ddof": 1,
+    "n": 3
+  },
+  "csv": "/content/drive/MyDrive/imagenette_rx/results/ablation.csv",
+  "csv_columns": [
+    "factor",
+    "value",
+    "run_id",
+    "is_base",
+    "val_acc_last",
+    "val_loss_last",
+    "train_acc_last",
+    "t_epoch_mean_s",
+    "gpu_mem_peak_mb"
+  ],
+  "keterangan": "Pembanding adalah akurasi validasi internal epoch terakhir (ABL-05). gpu_mem_peak_mb adalah puncak epoch 2 sampai terakhir, puncak epoch 1 ada di gpu_mem_peak_epoch1_mb. t_epoch_mean_s adalah rata-rata t_epoch_s di epoch_log.csv. val/ tidak dibaca.",
+  "error": null,
+  "checks": [
+    {
+      "name": "lr_selection.json lulus dan berisi lr*",
+      "expected": true,
+      "actual": {
+        "ok": true,
+        "lr_star": 0.01
+      },
+      "ok": true
+    },
+    {
+      "name": "final_metrics.json memakai lr* dan run akhir yang sama",
+      "expected": {
+        "lr_star": 0.01,
+        "run_ids": [
+          "r01",
+          "r04",
+          "r05"
+        ]
+      },
+      "actual": {
+        "lr_star": 0.01,
+        "run_ids": [
+          "r01",
+          "r04",
+          "r05"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "sd akurasi validasi internal 3 run dasar tersedia (TEMUAN-07)",
+      "expected": "n 3, ddof 1, sd > 0",
+      "actual": {
+        "n": 3,
+        "ddof": 1,
+        "sd": 0.023776832627661414
+      },
+      "ok": true
+    },
+    {
+      "name": "log akses val/ tetap 3 baris untuk run akhir saja (R10)",
+      "expected": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "actual": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "ok": true
+    },
+    {
+      "name": "sha256 bobot di log akses sama dengan final_metrics.json",
+      "expected": {
+        "r01": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+        "r04": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+        "r05": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230"
+      },
+      "actual": {
+        "r01": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+        "r04": "4bacde7babf866c6540990b52c19050e07ff49f2c581fd000836bc90ae7b162e",
+        "r05": "6d8b22f0f026b4c9bfe53d2a805ad1210a241488ae3d9af332717b0648f9c230"
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r01: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: config_sha256 summary sama dengan config",
+      "expected": "42668880d1a29d698121b942cfa85ca7d07eff917ae53af18f37ccc5e159555a",
+      "actual": "42668880d1a29d698121b942cfa85ca7d07eff917ae53af18f37ccc5e159555a",
+      "ok": true
+    },
+    {
+      "name": "r01: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r01: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r01: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r01: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r01: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.805702217529039,
+        "val_loss": 0.5864806210478608,
+        "train_acc": 0.803453947368421,
+        "train_loss": 0.6094126777541369
+      },
+      "actual": {
+        "val_acc": "0.805702217529039",
+        "val_loss": "0.5864806210478608"
+      },
+      "ok": true
+    },
+    {
+      "name": "r01: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r01: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "actual": "02de28e30d0829a56dd2e62b85b147a339a65b359db8505365a2b61d3dab1894",
+      "ok": true
+    },
+    {
+      "name": "r01: T_max sama dengan epoch run (ABL-03)",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r01: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 30 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r01: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.20939330006668,
+      "actual": 43.20939330006668,
+      "ok": true
+    },
+    {
+      "name": "r02: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r02: config sesuai rencana run",
+      "expected": {
+        "lr": 0.05,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.05,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r02: config_sha256 summary sama dengan config",
+      "expected": "78dbafcfe42153e26456ecd78fb028d2597dfd3e2feb32454928aa3396d14dd6",
+      "actual": "78dbafcfe42153e26456ecd78fb028d2597dfd3e2feb32454928aa3396d14dd6",
+      "ok": true
+    },
+    {
+      "name": "r02: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r02: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r02: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r02: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r02: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.7972544878563886,
+        "val_loss": 0.6404164222628665,
+        "train_acc": 0.7731437969924813,
+        "train_loss": 0.6948358797489252
+      },
+      "actual": {
+        "val_acc": "0.7972544878563886",
+        "val_loss": "0.6404164222628665"
+      },
+      "ok": true
+    },
+    {
+      "name": "r02: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.3877787807814457e-17,
+      "ok": true
+    },
+    {
+      "name": "r02: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "b50725d27fca95045ea1750022f29b2e516bcaf387b34f05a7b4776988d3e7e4",
+      "actual": "b50725d27fca95045ea1750022f29b2e516bcaf387b34f05a7b4776988d3e7e4",
+      "ok": true
+    },
+    {
+      "name": "r02: T_max sama dengan epoch run (ABL-03)",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r02: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 30 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 1.3877787807814457e-17,
+      "ok": true
+    },
+    {
+      "name": "r02: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.4387392488334,
+      "actual": 43.4387392488334,
+      "ok": true
+    },
+    {
+      "name": "r03: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r03: config sesuai rencana run",
+      "expected": {
+        "lr": 0.1,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.1,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r03: config_sha256 summary sama dengan config",
+      "expected": "1fae5e464b9f68927f1224d8788c4a7bb3ec883387ce02c5f84694ab1ad99b5f",
+      "actual": "1fae5e464b9f68927f1224d8788c4a7bb3ec883387ce02c5f84694ab1ad99b5f",
+      "ok": true
+    },
+    {
+      "name": "r03: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r03: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r03: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r03: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r03: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.7360084477296727,
+        "val_loss": 0.818276881668107,
+        "train_acc": 0.681390977443609,
+        "train_loss": 0.9593637581158402
+      },
+      "actual": {
+        "val_acc": "0.7360084477296727",
+        "val_loss": "0.818276881668107"
+      },
+      "ok": true
+    },
+    {
+      "name": "r03: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 2.7755575615628914e-17,
+      "ok": true
+    },
+    {
+      "name": "r03: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "d7ec3d95a937111bbda5c090b96ca5384da2c0130548909e4327a54b83718d59",
+      "actual": "d7ec3d95a937111bbda5c090b96ca5384da2c0130548909e4327a54b83718d59",
+      "ok": true
+    },
+    {
+      "name": "r03: T_max sama dengan epoch run (ABL-03)",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r03: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 30 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 2.7755575615628914e-17,
+      "ok": true
+    },
+    {
+      "name": "r03: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 42.94215776826662,
+      "actual": 42.94215776826662,
+      "ok": true
+    },
+    {
+      "name": "r06: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r06: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 15
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 15
+      },
+      "ok": true
+    },
+    {
+      "name": "r06: config_sha256 summary sama dengan config",
+      "expected": "3541962a3d4c435500091d3eba7e2452bf7b3993704942687dfb8ceb537c2b0c",
+      "actual": "3541962a3d4c435500091d3eba7e2452bf7b3993704942687dfb8ceb537c2b0c",
+      "ok": true
+    },
+    {
+      "name": "r06: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r06: epoch selesai sama dengan epoch config",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "r06: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 15",
+      "actual": "15 baris, epoch [1] sampai [15]",
+      "ok": true
+    },
+    {
+      "name": "r06: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r06: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.7265047518479408,
+        "val_loss": 0.8544149872116201,
+        "train_acc": 0.7027725563909775,
+        "train_loss": 0.9131555669289783
+      },
+      "actual": {
+        "val_acc": "0.7265047518479408",
+        "val_loss": "0.8544149872116201"
+      },
+      "ok": true
+    },
+    {
+      "name": "r06: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 8.673617379884035e-19,
+      "ok": true
+    },
+    {
+      "name": "r06: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "9b0cd56b07b3bfbb3e652d8bac9e49d56651e65eb4f0e8fc5bdbb30894e86bea",
+      "actual": "9b0cd56b07b3bfbb3e652d8bac9e49d56651e65eb4f0e8fc5bdbb30894e86bea",
+      "ok": true
+    },
+    {
+      "name": "r06: T_max sama dengan epoch run (ABL-03)",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "r06: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 15 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 8.673617379884035e-19,
+      "ok": true
+    },
+    {
+      "name": "r06: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.040090335666676,
+      "actual": 43.040090335666676,
+      "ok": true
+    },
+    {
+      "name": "r07: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r07: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 50
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 64,
+        "epochs": 50
+      },
+      "ok": true
+    },
+    {
+      "name": "r07: config_sha256 summary sama dengan config",
+      "expected": "f1edee0a48e379a2d1656c7a65ba7ff32e0e1a6a086139b63b493f905808457e",
+      "actual": "f1edee0a48e379a2d1656c7a65ba7ff32e0e1a6a086139b63b493f905808457e",
+      "ok": true
+    },
+    {
+      "name": "r07: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r07: epoch selesai sama dengan epoch config",
+      "expected": 50,
+      "actual": 50,
+      "ok": true
+    },
+    {
+      "name": "r07: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 50",
+      "actual": "50 baris, epoch [1] sampai [50]",
+      "ok": true
+    },
+    {
+      "name": "r07: langkah latih per epoch",
+      "expected": [
+        133
+      ],
+      "actual": [
+        133
+      ],
+      "ok": true
+    },
+    {
+      "name": "r07: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.8458289334741288,
+        "val_loss": 0.6480988167155507,
+        "train_acc": 0.8645441729323309,
+        "train_loss": 0.41998978709816037
+      },
+      "actual": {
+        "val_acc": "0.8458289334741288",
+        "val_loss": "0.6480988167155507"
+      },
+      "ok": true
+    },
+    {
+      "name": "r07: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r07: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "af73c6b329c4fd3214d8512e8d5d5a4520c2424412f25097a5f5d905fd059e14",
+      "actual": "af73c6b329c4fd3214d8512e8d5d5a4520c2424412f25097a5f5d905fd059e14",
+      "ok": true
+    },
+    {
+      "name": "r07: T_max sama dengan epoch run (ABL-03)",
+      "expected": 50,
+      "actual": 50,
+      "ok": true
+    },
+    {
+      "name": "r07: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 50 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r07: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.627396551879976,
+      "actual": 43.627396551879976,
+      "ok": true
+    },
+    {
+      "name": "r08: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r08: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 32,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 32,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r08: config_sha256 summary sama dengan config",
+      "expected": "207640e0fd41a51be832551330b2d7302f05c9eebdaf90a944417991b74865a3",
+      "actual": "207640e0fd41a51be832551330b2d7302f05c9eebdaf90a944417991b74865a3",
+      "ok": true
+    },
+    {
+      "name": "r08: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r08: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r08: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r08: langkah latih per epoch",
+      "expected": [
+        266
+      ],
+      "actual": [
+        266
+      ],
+      "ok": true
+    },
+    {
+      "name": "r08: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.8109820485744457,
+        "val_loss": 0.5920172009573819,
+        "train_acc": 0.8092105263157895,
+        "train_loss": 0.5860625986093865
+      },
+      "actual": {
+        "val_acc": "0.8109820485744457",
+        "val_loss": "0.5920172009573819"
+      },
+      "ok": true
+    },
+    {
+      "name": "r08: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r08: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "3607c3e23c239aca22b9f303136da7209dd7d6eebc5b618201362005c5736f6e",
+      "actual": "3607c3e23c239aca22b9f303136da7209dd7d6eebc5b618201362005c5736f6e",
+      "ok": true
+    },
+    {
+      "name": "r08: T_max sama dengan epoch run (ABL-03)",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r08: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 30 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r08: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.93209402626656,
+      "actual": 43.93209402626656,
+      "ok": true
+    },
+    {
+      "name": "r09: status final",
+      "expected": "selesai atau divergen",
+      "actual": "selesai",
+      "ok": true
+    },
+    {
+      "name": "r09: config sesuai rencana run",
+      "expected": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 128,
+        "epochs": 30
+      },
+      "actual": {
+        "lr": 0.01,
+        "seed": 0,
+        "batch_size": 128,
+        "epochs": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r09: config_sha256 summary sama dengan config",
+      "expected": "b36ef0838dc5636d1ec27d74af11c01864220e424e65f95e2e1f9d4f4ab7223e",
+      "actual": "b36ef0838dc5636d1ec27d74af11c01864220e424e65f95e2e1f9d4f4ab7223e",
+      "ok": true
+    },
+    {
+      "name": "r09: working tree bersih di setiap sesi run (R14)",
+      "expected": true,
+      "actual": [
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "r09: epoch selesai sama dengan epoch config",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r09: baris log berurutan tanpa ganda",
+      "expected": "epoch 1 sampai 30",
+      "actual": "30 baris, epoch [1] sampai [30]",
+      "ok": true
+    },
+    {
+      "name": "r09: langkah latih per epoch",
+      "expected": [
+        66
+      ],
+      "actual": [
+        66
+      ],
+      "ok": true
+    },
+    {
+      "name": "r09: epoch terakhir log sama dengan run_summary",
+      "expected": {
+        "val_acc": 0.7518479408658922,
+        "val_loss": 0.7633899338268051,
+        "train_acc": 0.7620738636363636,
+        "train_loss": 0.7268112739830306
+      },
+      "actual": {
+        "val_acc": "0.7518479408658922",
+        "val_loss": "0.7633899338268051"
+      },
+      "ok": true
+    },
+    {
+      "name": "r09: selisih lr terhadap rumus cosine",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r09: weights_final.pt ada dan sha256 cocok (PRT-02)",
+      "expected": "ab174af8db9fb47bb84ddf23fb2f325905a523c2212d1d87b3033d983c4e348d",
+      "actual": "ab174af8db9fb47bb84ddf23fb2f325905a523c2212d1d87b3033d983c4e348d",
+      "ok": true
+    },
+    {
+      "name": "r09: T_max sama dengan epoch run (ABL-03)",
+      "expected": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "name": "r09: kolom lr di epoch_log.csv sama dengan rumus cosine T_max 30 (ABL-03)",
+      "expected": "< 1e-12",
+      "actual": 1.734723475976807e-18,
+      "ok": true
+    },
+    {
+      "name": "r09: rata-rata t_epoch_s log sama dengan run_summary",
+      "expected": 43.85405097306669,
+      "actual": 43.85405097306669,
+      "ok": true
+    },
+    {
+      "name": "setiap faktor yang lengkap memuat 3 baris dengan titik dasar bersama",
+      "expected": 3,
+      "actual": {
+        "lr": 3,
+        "epochs": 3,
+        "batch_size": 3
+      },
+      "ok": true
+    },
+    {
+      "name": "titik dasar adalah run lr* seed 0",
+      "expected": [
+        "r01"
+      ],
+      "actual": [
+        "r01"
+      ],
+      "ok": true
+    }
+  ],
+  "sources_sha256": {
+    "r01": {
+      "config.json": "eddddfc2144b0dba045ed3b730d9012ba5942863edd6b15ca97f2f7cf3ada323",
+      "epoch_log.csv": "40bb9906e4b6a058177fee44c8d23ab146f009603c85856603dc352643954559",
+      "run_summary.json": "d6b69fd14db2246941d661122dc61bdd0b8f7e9ab4e6140dbacc71d933bcd2e0"
+    },
+    "r02": {
+      "config.json": "cc3062eef1bddd28715754f35599e63d7dffcd90d120922fdbd059955dab117f",
+      "epoch_log.csv": "3257a784120dc33985b1baff741518df51239c52ec12abf5f4eeb25398f97d25",
+      "run_summary.json": "67c8e07e549bd0e3fc8fc2f1c30057c30719797250f92bab9778c2d985f51e45"
+    },
+    "r03": {
+      "config.json": "674b8d2ade350d01cf56f83fe2b5b04cb8bdb189960d0dbeee0ed3ae4ece0b3c",
+      "epoch_log.csv": "64d8da1d852ada9d230fef41a30d9b311b536a398f9f7967f2c234831b7b64a4",
+      "run_summary.json": "2e109c885e5b5589a5965f69b4200b365bcbd3421020eb369f903ea00b820e7c"
+    },
+    "r06": {
+      "config.json": "437aa2544a22bc95e41133f216503868e63daefc307c40c502df803bd10ce589",
+      "epoch_log.csv": "73a97bdd61892ec27d5b74fa3a224e0e00da5994cf39dd0a1ab510354a7c5e67",
+      "run_summary.json": "9bf00d33b22d0230fae81007df0907dd2c7a65750f2a6b436cb2d574d54b6cd0"
+    },
+    "r07": {
+      "config.json": "bfdbf9dec8dd1b75e3acfb84c513b0a6fd514abd36bc28f7711d1a9d630648ce",
+      "epoch_log.csv": "67fd8a33cd95c6e61bbd0d75440b4d8abe2116fbcefbebeb23a08c8a0452d68c",
+      "run_summary.json": "866cc1b4a872288a3ccf11deb00b9258f3b32db8d3dc2099b109c175328adbf9"
+    },
+    "r08": {
+      "config.json": "19c10de935c7dab4c41ff01d655eaffbb6f8206fd7e60791dafc4f7c09f94ce7",
+      "epoch_log.csv": "448f434dacb8b710bc9983eebfc0a05d7c58dc60b634e5cf4b232c8c50018b12",
+      "run_summary.json": "eba37b0a0c23af43941010cfbb51df7feecce01d7e5f67b952cab781917ae6e9"
+    },
+    "r09": {
+      "config.json": "448311a14488893d39a7473568f860a2bcd9adc2baba1f2afb73cc7cd398e9df",
+      "epoch_log.csv": "6393a7f4130a3248714dd9970589ce0aca40ecd66939a4e402ce387aaad231a4",
+      "run_summary.json": "f57920d24398a3aff3cc20e5b5a34cbc710a3f8cd83c3cfa4b31f15e6e45f656"
+    }
+  },
+  "commit": "57f263d74f4a476d33cd423fdd174d73651f3e5e",
+  "gpu": "Tesla T4"
+}
