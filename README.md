@@ -66,6 +66,12 @@ Setelah `results/ablation.csv` dan folder `results/runs/r06` sampai `r09` disali
 .venv\Scripts\python scripts\summarize.py --ablation --runs-dir results\runs --lr-selection results\lr_selection.json --final-metrics results\final_metrics.json --val-access-log results\val_access_log.jsonl --out-csv <folder sementara>\ablation.csv --out <folder sementara>\ablation.json --no-check-weights
 ```
 
+Tabel, gambar, dan lampiran untuk Laporan (Tahap 8) dibuat di laptop dari berkas di `results/` saja, tanpa GPU dan tanpa val/. Hasilnya ditulis ke `results/report/`:
+
+```
+.venv\Scripts\python scripts\make_report.py --results results --out results\report
+```
+
 ## Struktur
 
 | Folder | Isi | Peran |

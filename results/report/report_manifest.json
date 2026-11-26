@@ -1,0 +1,282 @@
+{
+  "ok": true,
+  "inputs_sha256": {
+    "lr_selection.json": "2ceb5a2a1fc013370c37dfafd1ab25ac57f6a3621885a970deeeb3e2a513f879",
+    "eval_final.json": "036a937789bc49a534e0594ca1b5d416cba155735c7bcb35a42c2b091590fb01",
+    "final_metrics.json": "b0170f6a51b7c0c8ae52061da6809ce0c0425dea4c24c6ee0b67678ff2be36be",
+    "ablation.json": "7eae00ca336503b583a186f30d292396bd8b37898f6da4404d87b34dcef66f80",
+    "ablation.csv": "2ea6b131592e65a4e47d4cc8bfc5110daf49c3689cfa608c6fb443dbf3b7549e",
+    "complexity.json": "ad7437dc96e86e72ed9c497edd6268d1db007d384519874f999f873f9c030678",
+    "sanity_full_epoch_colab.json": "670f0051a5d230f4de415be4e2ff37f95dc528052a10a50402442c505e0f1a19",
+    "val_access_log.jsonl": "6f8c763279f51e364622cc6252fcae5c1d55b04aafdc9e3e214cd01c39a05e43",
+    "runs/r01/run_summary.json": "d6b69fd14db2246941d661122dc61bdd0b8f7e9ab4e6140dbacc71d933bcd2e0",
+    "runs/r01/epoch_log.csv": "40bb9906e4b6a058177fee44c8d23ab146f009603c85856603dc352643954559",
+    "runs/r02/run_summary.json": "67c8e07e549bd0e3fc8fc2f1c30057c30719797250f92bab9778c2d985f51e45",
+    "runs/r02/epoch_log.csv": "3257a784120dc33985b1baff741518df51239c52ec12abf5f4eeb25398f97d25",
+    "runs/r03/run_summary.json": "2e109c885e5b5589a5965f69b4200b365bcbd3421020eb369f903ea00b820e7c",
+    "runs/r03/epoch_log.csv": "64d8da1d852ada9d230fef41a30d9b311b536a398f9f7967f2c234831b7b64a4",
+    "runs/r04/run_summary.json": "7eff08a954c09debef72ea5538066d936f38c277586feb5ec5f05b5a35a057f5",
+    "runs/r04/epoch_log.csv": "46cb6f330a12b91292138840d3ba165b80e87fa98a4998507a7359100a60b3e9",
+    "runs/r05/run_summary.json": "1493f01fe8f476b8bf04517d9a32d3dc07b74bd950ce43d7196b73dd6ec8b4c2",
+    "runs/r05/epoch_log.csv": "5691405ee06ba97455cbd497fe458b8e7a55077b369bb1e1c4764b040367b936",
+    "runs/r06/run_summary.json": "9bf00d33b22d0230fae81007df0907dd2c7a65750f2a6b436cb2d574d54b6cd0",
+    "runs/r06/epoch_log.csv": "73a97bdd61892ec27d5b74fa3a224e0e00da5994cf39dd0a1ab510354a7c5e67",
+    "runs/r07/run_summary.json": "866cc1b4a872288a3ccf11deb00b9258f3b32db8d3dc2099b109c175328adbf9",
+    "runs/r07/epoch_log.csv": "67fd8a33cd95c6e61bbd0d75440b4d8abe2116fbcefbebeb23a08c8a0452d68c",
+    "runs/r08/run_summary.json": "eba37b0a0c23af43941010cfbb51df7feecce01d7e5f67b952cab781917ae6e9",
+    "runs/r08/epoch_log.csv": "448f434dacb8b710bc9983eebfc0a05d7c58dc60b634e5cf4b232c8c50018b12",
+    "runs/r09/run_summary.json": "f57920d24398a3aff3cc20e5b5a34cbc710a3f8cd83c3cfa4b31f15e6e45f656",
+    "runs/r09/epoch_log.csv": "6393a7f4130a3248714dd9970589ce0aca40ecd66939a4e402ce387aaad231a4",
+    "src/rxnet/model/blocks.py": "76c4aca6d509941c12d4bf7789f697c28998f89a18ee9ff6bd268218da1bbd2b",
+    "src/rxnet/model/resnext.py": "73d9ae85f176f14c2941643630c618d4002806f7efa1073998e3de3c68a8c219",
+    "src/rxnet/model/init.py": "536f86ce8429e42dd1eabb083688f50689f2b9d2f6fd7db7ce31f5ae0bce7aa6"
+  },
+  "outputs_sha256": {
+    "gambar/ablasi.png": "f42eff8a7bfffddc4bda7075c9249abc6f5ec104a1ba4a51129391884e017ae2",
+    "gambar/confusion_matrix_3seed.png": "f4b20814a7bc46eccf48635c1d624a7c23e4bb052730845f32cff96628f69153",
+    "gambar/confusion_matrix_r01.png": "666ce01f90d2ab09be3fbe2763f4a61ff2bc98461c02b64f49b7c540238ddc61",
+    "gambar/confusion_matrix_r04.png": "5e07a0a6558ce1bdb9419751dfd5bd0b069ce41e322bcb3d261bc7eb7d5005f5",
+    "gambar/confusion_matrix_r05.png": "9c3d1f5edeadefa2cfe7eeb76abf518d1b715134cec0520be3f69692bff1973a",
+    "gambar/kurva_latih_ablasi_batch.png": "20ef358bb1326cfe024f2a9b1ed22e814dac58f028f247472f434ed3cc4530e8",
+    "gambar/kurva_latih_ablasi_epoch.png": "32be914db8ce2a8ffaef60f9e4e6898e72a8c3fd118b97a6c35c1b4c82f1eee2",
+    "gambar/kurva_latih_ablasi_lr.png": "a7bf2263a5c0515245626b4e2af838a5eeddd631edd804a726d5481f99f692a7",
+    "gambar/kurva_latih_akhir.png": "d610d71512283c90b9c8cc68f595b9c1ee43bd6be89c5228b2414ad0871bffec",
+    "lampiran_6A_kode_model.md": "8253db0839bfb9a554c75ca8968939555af28970dc6868301c470426893c3825",
+    "lampiran_6B_ringkasan_model.md": "343604ad426d9af21cbc0d73e553c37c63032368b648b5a061d6afd5ba5aa6a6",
+    "tabel_hasil.md": "c0fa66d96a549aa825660e41bf3bde0b52a0fdeaf65e836d776935292eadeaa9"
+  },
+  "tables": [
+    {
+      "no": 1,
+      "title": "Hasil evaluasi akhir pada val/ (3.925 gambar, bobot epoch ke-30, lr* = 0,01)",
+      "sources": [
+        "results/final_metrics.json: top1, f1_macro, val_internal_acc_last, run_ids, seeds, n_images"
+      ]
+    },
+    {
+      "no": 2,
+      "title": "Metrik per kelas (3 seed)",
+      "sources": [
+        "results/final_metrics.json: per_class_f1_mean, confusion_matrix_sum, class_names"
+      ]
+    },
+    {
+      "no": 3,
+      "title": "Run pelatihan, versi terukur dari Tabel 6.6 (lr* = 0,01)",
+      "sources": [
+        "results/runs/<run_id>/run_summary.json: epochs_done, lr, batch_size, seed, status, final.val_acc, time.mean_t_epoch_s",
+        "Tabel 6.6 Laporan untuk kolom estimasi"
+      ]
+    },
+    {
+      "no": 4,
+      "title": "Kompleksitas model, versi terukur dari Tabel 6.7 (Tesla T4, FP32)",
+      "sources": [
+        "results/complexity.json: params_total, macs_total, macs_convention, train_step (resnext50_32x4d B = 64), inference.resnext50_32x4d",
+        "results/final_metrics.json: mean_t_epoch_s, run_ids",
+        "results/runs/<run_id>/run_summary.json: time.mean_t_epoch_s, epochs_done untuk total 3 run"
+      ]
+    },
+    {
+      "no": 5,
+      "title": "Waktu dan memori model dasar dan model cadangan, versi terukur dari Tabel 6.8 (Tesla T4, FP32, B = 64)",
+      "sources": [
+        "results/complexity.json: models.<arch>.params_total, models.<arch>.macs_total, train_step (B = 64): s_per_batch, peak_steady_gb",
+        "results/sanity_full_epoch_colab.json: epochs (B = 64): t_val_s, t_epoch_s"
+      ]
+    },
+    {
+      "no": 6,
+      "title": "Hasil ablasi hyperparameter (titik dasar r01, akurasi validasi internal epoch terakhir)",
+      "sources": [
+        "results/ablation.json: rows, reading (diff_correct, ratio_to_sd, bermakna, sd, k), base_run_id",
+        "results/ablation.csv berisi baris yang sama"
+      ]
+    }
+  ],
+  "matplotlib": "3.10.0",
+  "checks": [
+    {
+      "name": "berkas masukan ada",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "lr_selection.json lulus",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "eval_final.json lulus",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "ablation.json lulus dan lengkap",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "complexity.json dan sanity_full_epoch_colab.json lulus di T4",
+      "expected": [
+        true,
+        true,
+        "Tesla T4"
+      ],
+      "actual": [
+        true,
+        true,
+        "Tesla T4"
+      ],
+      "ok": true
+    },
+    {
+      "name": "run akhir sama di lr_selection, eval_final, final_metrics",
+      "expected": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "actual": {
+        "eval_final": [
+          "r01",
+          "r04",
+          "r05"
+        ],
+        "final_metrics": [
+          "r01",
+          "r04",
+          "r05"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "log akses val/ 3 baris untuk run akhir (R10)",
+      "expected": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "actual": [
+        "r01",
+        "r04",
+        "r05"
+      ],
+      "ok": true
+    },
+    {
+      "name": "ablation.csv sama dengan baris ablation.json",
+      "expected": true,
+      "actual": null,
+      "ok": true
+    },
+    {
+      "name": "r01: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r02: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r03: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r04: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r05: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r06: selesai 15 epoch dengan log lengkap",
+      "expected": 15,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 15,
+        "log": 15
+      },
+      "ok": true
+    },
+    {
+      "name": "r07: selesai 50 epoch dengan log lengkap",
+      "expected": 50,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 50,
+        "log": 50
+      },
+      "ok": true
+    },
+    {
+      "name": "r08: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "r09: selesai 30 epoch dengan log lengkap",
+      "expected": 30,
+      "actual": {
+        "status": "selesai",
+        "epochs_done": 30,
+        "log": 30
+      },
+      "ok": true
+    },
+    {
+      "name": "total ringkasan model sama dengan complexity.json",
+      "expected": [
+        23000394,
+        1380732928
+      ],
+      "actual": [
+        23000394,
+        1380732928
+      ],
+      "ok": true
+    }
+  ],
+  "keterangan": "sha256 gambar PNG bisa berbeda antarversi matplotlib. Isi tabel Markdown tidak bergantung pada versi pustaka. sha256 berkas Markdown dihitung dengan akhir baris LF, sama dengan isi berkas di git. Checkout di Windows dengan core.autocrlf bisa mengubahnya menjadi CRLF."
+}
