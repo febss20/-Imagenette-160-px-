@@ -72,6 +72,18 @@ Tabel, gambar, dan lampiran untuk Laporan (Tahap 8) dibuat di laptop dari berkas
 .venv\Scripts\python scripts\make_report.py --results results --out results\report
 ```
 
+## Uji prediksi gambar baru
+
+Ketiga model akhir (r01, r04, r05) bisa dipakai untuk mengklasifikasi gambar baru. Hasilnya hanya demonstrasi, bukan angka resmi Laporan. Model hanya mengenal 10 kelas Imagenette, dan gambar dari folder `data/imagenette2-160` ditolak.
+
+Laptop: salin `weights_final.pt` dari `MyDrive/imagenette_rx/runs/r01/`, `r04/`, dan `r05/` ke `weights\r01\`, `weights\r04\`, dan `weights\r05\`, taruh gambar uji di `uji_gambar\`, lalu:
+
+```
+.venv\Scripts\python scripts\predict.py uji_gambar --weights-dir weights --out uji_gambar\hasil.json
+```
+
+Folder `weights/` dan `uji_gambar/` diabaikan git. Colab: buka `notebooks/04_predict.ipynb`, Run all, lalu pilih gambar di sel unggah. GPU tidak wajib.
+
 ## Struktur
 
 | Folder | Isi | Peran |
